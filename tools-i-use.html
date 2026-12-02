@@ -1,0 +1,818 @@
+<div class="ldp-tools-wrapper" id="ldpToolsWrapper" ontouchstart="">
+  <button type="button" class="ldp-tools-gear" id="ldpToolsGear" title="Customize Studio Tools" aria-label="Customize studio tools">⚙️</button>
+
+  <div class="ldp-tools-header">
+    <span class="ldp-tools-badge" id="ldpToolsBadge">Studio Desk &amp; Software</span>
+    <h3 id="ldpToolsHeading">Tools Behind the Art</h3>
+    <p class="ldp-tools-sub" id="ldpToolsSub">
+      I love working with accessible, indie, and open-source creative tools. Tap any button to learn about the software I use!
+    </p>
+  </div>
+
+  <!-- Tactile 3D Icon Buttons (Single Row on Desktop, 3x3 Macro-Pad Grid on Mobile) -->
+  <div class="ldp-tools-row" id="ldpToolsRow"></div>
+</div>
+
+<!-- ================= VISUAL EDITOR MODAL ================= -->
+<div class="ldp-tools-ed-overlay" id="ldpToolsEdOverlay" aria-hidden="true">
+  <div class="ldp-tools-ed-header">
+    <h3>⚙️ Edit "Tools Behind the Art" Macro-Pad</h3>
+    <button type="button" class="ldp-tools-ed-close" id="ldpToolsEdClose">Done ✓</button>
+  </div>
+
+  <div class="ldp-tools-ed-body">
+    <!-- 1. Header Text -->
+    <div class="ldp-tools-ed-sec">
+      <span class="ldp-tools-ed-lbl">1. Header Text</span>
+      <div class="ldp-tools-ed-grid2">
+        <div>
+          <label class="ldp-tools-ed-lbl" for="edToolsBadge">Eyebrow Badge:</label>
+          <input type="text" id="edToolsBadge" class="ldp-tools-ed-inp" />
+        </div>
+        <div>
+          <label class="ldp-tools-ed-lbl" for="edToolsHeading">Section Title:</label>
+          <input type="text" id="edToolsHeading" class="ldp-tools-ed-inp" />
+        </div>
+      </div>
+      <div>
+        <label class="ldp-tools-ed-lbl" for="edToolsSub">Subtitle Paragraph:</label>
+        <input type="text" id="edToolsSub" class="ldp-tools-ed-inp" />
+      </div>
+    </div>
+
+    <!-- 2. Tool Buttons -->
+    <div class="ldp-tools-ed-sec">
+      <div class="ldp-tools-ed-row">
+        <span class="ldp-tools-ed-lbl">2. 3D Tool Buttons (9 items = clean 3×3 mobile grid)</span>
+        <button type="button" class="ldp-tools-mini sage" id="edAddToolBtn">+ Add Tool Button</button>
+      </div>
+      <div id="edToolsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <div class="ldp-tools-ed-footer">
+    <div class="ldp-tools-ed-row" style="gap:6px;">
+      <button type="button" class="ldp-tools-mini coral" id="edCopyFwBtn">📋 Copy Clean Fourthwall Code</button>
+      <button type="button" class="ldp-tools-mini sage" id="edSaveHtmlBtn">💾 Save Editable HTML</button>
+      <button type="button" class="ldp-tools-mini" id="edResetBtn">↺ Reset Default</button>
+    </div>
+    <span class="ldp-tools-ed-status" id="edStatusMsg">Auto-saved locally</span>
+  </div>
+</div>
+
+<script id="ldpToolsDefaultConfig" type="application/json">
+  {
+    "badge": "Studio Desk & Software",
+    "heading": "Tools Behind the Art",
+    "sub": "I love working with accessible, indie, and open-source creative tools. Tap any button to learn about the software I use!",
+    "tools": [
+      {
+        "name": "Procreate",
+        "tooltip": "Procreate • Indie",
+        "url": "https://procreate.com",
+        "img": "https://drive.google.com/thumbnail?id=1tCq8gvOMxGqX3A2f5dNDYnhmkBcXrxLk&sz=w1000"
+      },
+      {
+        "name": "Affinity",
+        "tooltip": "Affinity • Free 2D Studio",
+        "url": "https://www.affinity.studio",
+        "img": "https://drive.google.com/thumbnail?id=1SEaphBs00PBItJX7S9Zkj4Hvk1rU9S1W&sz=w1000"
+      },
+      {
+        "name": "VS Code",
+        "tooltip": "VS Code • Open-Source",
+        "url": "https://code.visualstudio.com",
+        "img": "https://drive.google.com/thumbnail?id=1B93KQgh9Ply4Wa_QN94fpGC5JAaxFAe0&sz=w1000"
+      },
+      {
+        "name": "Aseprite",
+        "tooltip": "Aseprite • Indie Pixel Art",
+        "url": "https://www.aseprite.org",
+        "img": "https://drive.google.com/thumbnail?id=11kbbF5T8DoTFL7Y4JXYJP4D_nokDFQma&sz=w1000"
+      },
+      {
+        "name": "Blockbench",
+        "tooltip": "Blockbench • Open-Source 3D",
+        "url": "https://www.blockbench.net",
+        "img": "https://drive.google.com/thumbnail?id=1-YrBG-ttEfCmCZi4E4tPhkKQ7ESq_cD4&sz=w1000"
+      },
+      {
+        "name": "Mine-imator",
+        "tooltip": "Mine-imator • Free 3D",
+        "url": "https://www.mineimator.com",
+        "img": "https://drive.google.com/thumbnail?id=1jh1aAaXKfKG6yRnl-NRE3Noq8L9L4tUw&sz=w1000"
+      },
+      {
+        "name": "Inkscape",
+        "tooltip": "Inkscape • Open-Source Vector",
+        "url": "https://inkscape.org",
+        "img": "https://drive.google.com/thumbnail?id=1LteLpxK2WbVRXFPzbq6nyurKkmT3Ca0z&sz=w1000"
+      },
+      {
+        "name": "DaVinci Resolve",
+        "tooltip": "DaVinci Resolve • Free Video",
+        "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+        "img": "https://drive.google.com/thumbnail?id=12pw9e0qCm4yEr5q80Qu8LInla9rNLi6b&sz=w1000"
+      },
+      {
+        "name": "ARTCRAFT",
+        "tooltip": "ARTCRAFT • Open-Source",
+        "url": "https://getartcraft.com",
+        "img": "https://drive.google.com/thumbnail?id=1abLstLX9vU1QcGYlsJHcbJIhd13NRXZa&sz=w1000"
+      }
+    ]
+  }
+</script>
+
+<style id="ldpToolsBaseStyle">
+  .ldp-tools-wrapper {
+    position: relative;
+    max-width: 950px;
+    margin: 0.5rem auto;
+    padding: 24px 20px 26px;
+    background-color: #fff8f0; /* Warm Vanilla Cream */
+    border: 2px solid #622822; /* Terracotta Border */
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(98, 40, 34, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .ldp-tools-header {
+    margin-bottom: 22px;
+  }
+
+  .ldp-tools-badge {
+    display: inline-block;
+    background-color: #bad37e; /* Soft Sage */
+    color: #622822;
+    font-weight: 800;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .ldp-tools-header h3 {
+    font-size: 1.35rem;
+    color: #622822;
+    margin: 0 0 6px 0;
+    font-weight: 800;
+  }
+
+  .ldp-tools-sub {
+    font-size: 0.88rem;
+    color: #523531;
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.45;
+  }
+
+  /* Desktop: Single Responsive Flex Row */
+  .ldp-tools-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 6px;
+  }
+
+  /* Outer Housing Wrapper */
+  .ldp-btn-wrap {
+    position: relative;
+    display: inline-block;
+    margin: 0 2px 14px 2px;
+  }
+
+  /* Dark Terracotta Base Housing */
+  .ldp-btn-wrap::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: -4px;
+    right: -4px;
+    bottom: -13px;
+    background-color: #622822;
+    border-radius: 14px;
+    z-index: 0;
+  }
+
+  /* Tactile 3D Button Cap */
+  .ldp-btn-wrap a {
+    position: relative;
+    z-index: 1;
+    top: 0;
+    width: 64px;
+    height: 64px;
+    background-color: #fffaf4;
+    border: 2px solid #622822;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    box-shadow: inset 0 2px 0 #ffffff, 0 9px 0 #d4baaa;
+    transition: top 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+  }
+
+  .ldp-btn-wrap a img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    border-radius: 6px;
+    pointer-events: none;
+    transition: transform 0.15s ease;
+  }
+
+  /* Hover State */
+  .ldp-btn-wrap a:hover {
+    top: 2px;
+    background-color: #ffffff;
+    box-shadow: inset 0 2px 0 #ffffff, 0 7px 0 #f77551;
+  }
+
+  .ldp-btn-wrap a:hover img {
+    transform: scale(1.06);
+  }
+
+  /* Active / Click Squish State */
+  .ldp-btn-wrap a:active {
+    top: 9px;
+    background-color: #f7efe6;
+    box-shadow: inset 0 2px 4px rgba(98, 40, 34, 0.2), 0 0 0 #d4baaa;
+  }
+
+  /* Floating Hover Tooltip */
+  .ldp-btn-wrap::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background-color: #622822;
+    color: #fff8f0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(98, 40, 34, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .ldp-btn-wrap:hover::before,
+  .ldp-btn-wrap:focus-within::before {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Mobile: Centered 3x3 Macro-Pad Grid */
+  @media (max-width: 640px) {
+    .ldp-tools-wrapper {
+      padding: 20px 14px 32px;
+    }
+
+    .ldp-tools-row {
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      justify-content: center;
+      row-gap: 26px; /* Clears the 13px 3D base housing cleanly between rows */
+      column-gap: 22px;
+    }
+
+    .ldp-btn-wrap {
+      margin: 0;
+    }
+
+    .ldp-btn-wrap a {
+      width: 60px;
+      height: 60px;
+    }
+
+    .ldp-btn-wrap a img {
+      width: 34px;
+      height: 34px;
+    }
+  }
+</style>
+
+<style id="ldpToolsEditorStyle">
+  .ldp-tools-gear {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    appearance: none;
+    background: #fffaf4;
+    border: 1.5px solid #622822;
+    border-radius: 999px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 5;
+  }
+
+  .ldp-tools-gear:hover {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  .ldp-tools-ed-overlay {
+    position: fixed;
+    inset: 14px;
+    z-index: 100000;
+    background-color: #fff8f0;
+    border: 2px solid #622822;
+    border-radius: 16px;
+    box-shadow: 0 18px 44px rgba(45, 23, 20, 0.35);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #2d1714;
+    text-align: left;
+  }
+
+  .ldp-tools-ed-overlay.open {
+    display: flex;
+  }
+
+  .ldp-tools-ed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #622822;
+    color: #fff8f0;
+    flex-shrink: 0;
+  }
+
+  .ldp-tools-ed-header h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .ldp-tools-ed-close {
+    appearance: none;
+    background: #f77551;
+    color: #ffffff;
+    border: 1.5px solid #fff8f0;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .ldp-tools-ed-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ldp-tools-ed-sec {
+    background: #ffffff;
+    border: 1.5px solid #e2d1c1;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ldp-tools-ed-box {
+    border: 1.5px dashed #d9c4b1;
+    background: #fffcf8;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .ldp-tools-ed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ldp-tools-ed-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .ldp-tools-ed-icon-row {
+    display: grid;
+    grid-template-columns: 42px 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ldp-tools-ed-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1.5px solid #622822;
+    background: #fffaf4;
+    object-fit: contain;
+    padding: 4px;
+    box-sizing: border-box;
+  }
+
+  .ldp-tools-ed-lbl {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #622822;
+    margin-bottom: 3px;
+  }
+
+  .ldp-tools-ed-inp {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1.5px solid #d9c4b1;
+    background-color: #fffaf4;
+    color: #2d1714;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-sizing: border-box;
+  }
+
+  .ldp-tools-mini {
+    appearance: none;
+    border: 1.5px solid #622822;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    background-color: #ffffff;
+    color: #622822;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ldp-tools-mini.sage { background-color: #bad37e; }
+  .ldp-tools-mini.coral { background-color: #f77551; color: #ffffff; }
+  .ldp-tools-mini.danger { background-color: #ffe8e0; color: #9e2a1c; border-color: #9e2a1c; }
+
+  .ldp-tools-ed-footer {
+    padding: 10px 14px;
+    background-color: #fff3eb;
+    border-top: 1.5px solid #e2d1c1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .ldp-tools-ed-status {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #3d5214;
+  }
+
+  @media (max-width: 640px) {
+    .ldp-tools-ed-grid2,
+    .ldp-tools-ed-icon-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script id="ldpToolsMainScript">
+  (function() {
+    const STORAGE_KEY = "ldp_tools_bench_v1";
+    const defaultData = JSON.parse(document.getElementById("ldpToolsDefaultConfig").textContent);
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+
+    let data = clone(defaultData);
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.tools) && parsed.tools.length) data = parsed;
+      }
+    } catch (e) {}
+
+    const saveLocal = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    };
+
+    const wrapper = document.getElementById("ldpToolsWrapper");
+    const badgeEl = document.getElementById("ldpToolsBadge");
+    const headingEl = document.getElementById("ldpToolsHeading");
+    const subEl = document.getElementById("ldpToolsSub");
+    const rowEl = document.getElementById("ldpToolsRow");
+
+    function renderTools() {
+      badgeEl.textContent = data.badge;
+      headingEl.textContent = data.heading;
+      subEl.textContent = data.sub;
+
+      rowEl.innerHTML = "";
+      data.tools.forEach((tool) => {
+        const wrap = document.createElement("div");
+        wrap.className = "ldp-btn-wrap";
+        wrap.setAttribute("data-tooltip", tool.tooltip || tool.name);
+
+        const link = document.createElement("a");
+        link.href = tool.url || "#";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", tool.name || "Tool");
+
+        const img = document.createElement("img");
+        img.src = tool.img;
+        img.alt = (tool.name || "Tool") + " icon";
+
+        link.appendChild(img);
+        wrap.appendChild(link);
+        rowEl.appendChild(wrap);
+      });
+    }
+
+    /* ================= EDITOR LOGIC ================= */
+    const gearBtn = document.getElementById("ldpToolsGear");
+    const overlay = document.getElementById("ldpToolsEdOverlay");
+    const closeBtn = document.getElementById("ldpToolsEdClose");
+
+    const edToolsBadge = document.getElementById("edToolsBadge");
+    const edToolsHeading = document.getElementById("edToolsHeading");
+    const edToolsSub = document.getElementById("edToolsSub");
+    const edToolsList = document.getElementById("edToolsList");
+    const edAddToolBtn = document.getElementById("edAddToolBtn");
+    const edCopyFwBtn = document.getElementById("edCopyFwBtn");
+    const edSaveHtmlBtn = document.getElementById("edSaveHtmlBtn");
+    const edResetBtn = document.getElementById("edResetBtn");
+    const edStatusMsg = document.getElementById("edStatusMsg");
+
+    function flash(msg) {
+      edStatusMsg.textContent = msg;
+      setTimeout(() => { edStatusMsg.textContent = "Auto-saved locally"; }, 2600);
+    }
+
+    function renderEditor() {
+      edToolsBadge.value = data.badge;
+      edToolsHeading.value = data.heading;
+      edToolsSub.value = data.sub;
+
+      edToolsList.innerHTML = "";
+      data.tools.forEach((tool, idx) => {
+        const box = document.createElement("div");
+        box.className = "ldp-tools-ed-box";
+
+        const top = document.createElement("div");
+        top.className = "ldp-tools-ed-row";
+        top.innerHTML = `<span class="ldp-tools-ed-lbl">Button #${idx + 1}</span>`;
+
+        const controls = document.createElement("div");
+        controls.style.display = "flex";
+        controls.style.gap = "5px";
+
+        if (idx > 0) {
+          const up = document.createElement("button");
+          up.type = "button";
+          up.className = "ldp-tools-mini";
+          up.textContent = "↑";
+          up.addEventListener("click", () => {
+            const tmp = data.tools[idx - 1];
+            data.tools[idx - 1] = data.tools[idx];
+            data.tools[idx] = tmp;
+            saveLocal();
+            renderEditor();
+            renderTools();
+          });
+          controls.appendChild(up);
+        }
+
+        if (idx < data.tools.length - 1) {
+          const dn = document.createElement("button");
+          dn.type = "button";
+          dn.className = "ldp-tools-mini";
+          dn.textContent = "↓";
+          dn.addEventListener("click", () => {
+            const tmp = data.tools[idx + 1];
+            data.tools[idx + 1] = data.tools[idx];
+            data.tools[idx] = tmp;
+            saveLocal();
+            renderEditor();
+            renderTools();
+          });
+          controls.appendChild(dn);
+        }
+
+        if (data.tools.length > 1) {
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "ldp-tools-mini danger";
+          del.textContent = "✕ Delete";
+          del.addEventListener("click", () => {
+            data.tools.splice(idx, 1);
+            saveLocal();
+            renderEditor();
+            renderTools();
+          });
+          controls.appendChild(del);
+        }
+        top.appendChild(controls);
+
+        const row1 = document.createElement("div");
+        row1.className = "ldp-tools-ed-grid2";
+
+        const nameInp = document.createElement("input");
+        nameInp.type = "text";
+        nameInp.className = "ldp-tools-ed-inp";
+        nameInp.value = tool.name;
+        nameInp.placeholder = "Tool Name (e.g. Procreate)";
+        nameInp.addEventListener("input", () => {
+          tool.name = nameInp.value;
+          saveLocal();
+          renderTools();
+        });
+
+        const tipInp = document.createElement("input");
+        tipInp.type = "text";
+        tipInp.className = "ldp-tools-ed-inp";
+        tipInp.value = tool.tooltip;
+        tipInp.placeholder = "Floating Tooltip (e.g. Procreate • Indie)";
+        tipInp.addEventListener("input", () => {
+          tool.tooltip = tipInp.value;
+          saveLocal();
+          renderTools();
+        });
+        row1.append(nameInp, tipInp);
+
+        const row2 = document.createElement("div");
+        row2.className = "ldp-tools-ed-icon-row";
+
+        const thumb = document.createElement("img");
+        thumb.className = "ldp-tools-ed-thumb";
+        thumb.src = tool.img;
+        thumb.alt = tool.name;
+
+        const urlInp = document.createElement("input");
+        urlInp.type = "url";
+        urlInp.className = "ldp-tools-ed-inp";
+        urlInp.value = tool.url;
+        urlInp.placeholder = "Website URL (https://...)";
+        urlInp.addEventListener("input", () => {
+          tool.url = urlInp.value;
+          saveLocal();
+          renderTools();
+        });
+
+        const imgInp = document.createElement("input");
+        imgInp.type = "url";
+        imgInp.className = "ldp-tools-ed-inp";
+        imgInp.value = tool.img;
+        imgInp.placeholder = "Icon Image URL (Drive thumbnail or PNG)";
+        imgInp.addEventListener("input", () => {
+          tool.img = imgInp.value;
+          thumb.src = imgInp.value;
+          saveLocal();
+          renderTools();
+        });
+        row2.append(thumb, urlInp, imgInp);
+
+        box.append(top, row1, row2);
+        edToolsList.appendChild(box);
+      });
+    }
+
+    gearBtn.addEventListener("click", () => {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      renderEditor();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      renderTools();
+    });
+
+    [edToolsBadge, edToolsHeading, edToolsSub].forEach(el => {
+      el.addEventListener("input", () => {
+        data.badge = edToolsBadge.value;
+        data.heading = edToolsHeading.value;
+        data.sub = edToolsSub.value;
+        saveLocal();
+        renderTools();
+      });
+    });
+
+    edAddToolBtn.addEventListener("click", () => {
+      data.tools.push({
+        name: "New Software",
+        tooltip: "New Software • Indie Tool",
+        url: "https://ladepardee.studio",
+        img: "https://drive.google.com/thumbnail?id=1SEaphBs00PBItJX7S9Zkj4Hvk1rU9S1W&sz=w1000"
+      });
+      saveLocal();
+      renderEditor();
+      renderTools();
+      flash("New tool button added!");
+    });
+
+    // Export clean, gear-free, zero-JS Fourthwall snippet
+    edCopyFwBtn.addEventListener("click", async () => {
+      const wrapClone = wrapper.cloneNode(true);
+      wrapClone.removeAttribute("id");
+      const gearClone = wrapClone.querySelector("#ldpToolsGear");
+      if (gearClone) gearClone.remove();
+
+      ["#ldpToolsBadge", "#ldpToolsHeading", "#ldpToolsSub", "#ldpToolsRow"].forEach(sel => {
+        const el = wrapClone.querySelector(sel);
+        if (el) el.removeAttribute("id");
+      });
+
+      const baseCss = document.getElementById("ldpToolsBaseStyle").cloneNode(true);
+      baseCss.removeAttribute("id");
+
+      const fullSnippet = `${wrapClone.outerHTML}\n\n${baseCss.outerHTML}`;
+      try {
+        await navigator.clipboard.writeText(fullSnippet);
+        flash("✅ Clean Fourthwall HTML copied!");
+      } catch (e) {
+        prompt("Copy your clean Fourthwall Custom HTML snippet:", fullSnippet);
+      }
+    });
+
+    // Download updated editable HTML file
+    edSaveHtmlBtn.addEventListener("click", () => {
+      const out = document.createElement("div");
+      const wrapClone = wrapper.cloneNode(true);
+      const overlayClone = overlay.cloneNode(true);
+      overlayClone.classList.remove("open");
+      overlayClone.setAttribute("aria-hidden", "true");
+      const cfgClone = document.getElementById("ldpToolsDefaultConfig").cloneNode(true);
+      const safeJson = JSON.stringify(data, null, 2).replace(/<\//g, "<\\/");
+      cfgClone.textContent = "\n  " + safeJson.replace(/\n/g, "\n  ") + "\n";
+
+      out.append(
+        wrapClone,
+        document.createTextNode("\n\n"),
+        overlayClone,
+        document.createTextNode("\n\n"),
+        cfgClone,
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpToolsBaseStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpToolsEditorStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpToolsMainScript").cloneNode(true)
+      );
+
+      const blob = new Blob([out.innerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tools-i-use.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flash("✅ Saved updated tools-i-use.html!");
+    });
+
+    edResetBtn.addEventListener("click", () => {
+      data = clone(defaultData);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderEditor();
+      renderTools();
+      flash("↺ Reset to original base");
+    });
+
+    renderTools();
+  })();
+</script>
