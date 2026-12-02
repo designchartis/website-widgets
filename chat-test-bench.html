@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaDeParDee Studio — Live Chat Mockup</title>
+  <style id="ldpChatBaseStyle">
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: transparent;
+    }
+
+    body {
+      padding: 6px;
+    }
+
+    /* Base / Dark Mode (Default) */
+    .chat-sim-wrapper {
+      width: 100%;
+      max-width: 650px;
+      margin: 0 auto;
+      background-color: #18181b;
+      border: 2px solid #622822;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #efeff1;
+      overflow: hidden;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      box-sizing: border-box;
+    }
+
+    .chat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #0f0f11;
+      padding: 12px 16px;
+      border-bottom: 1px solid #26262c;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chat-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: inherit;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #eb0400;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: 1px solid #3f3f46;
+      color: #adadb8;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: #27272a;
+      color: #fff;
+    }
+
+    .chat-box {
+      height: 220px;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: #18181b;
+      transition: background-color 0.25s ease;
+    }
+
+    .chat-line {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      word-break: break-word;
+    }
+
+    .chat-line.system-msg {
+      color: #adadb8;
+      font-size: 0.8rem;
+    }
+
+    .badge-icon {
+      width: 18px;
+      height: 18px;
+      vertical-align: middle;
+      border-radius: 3px;
+      object-fit: contain;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .user-name {
+      font-weight: 700;
+      color: #f77551;
+    }
+
+    .chat-emote {
+      height: 28px;
+      width: auto;
+      vertical-align: middle;
+      object-fit: contain;
+      display: inline-block;
+    }
+
+    .chat-controls {
+      background-color: #0f0f11;
+      padding: 16px;
+      border-top: 1px solid #26262c;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 0.8rem;
+      color: #adadb8;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .asset-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .asset-btn {
+      background: #18181b;
+      border: 2px solid #26262c;
+      border-radius: 8px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.25s ease;
+    }
+
+    .asset-btn:hover {
+      transform: translateY(-2px);
+      border-color: #f77551;
+    }
+
+    .badge-btn.active {
+      border-color: #bad37e;
+      background: #26262c;
+      box-shadow: 0 0 8px rgba(186, 211, 126, 0.4);
+    }
+
+    .asset-btn img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    /* Light Mode Overrides */
+    .chat-sim-wrapper.light-mode {
+      background-color: #ffffff;
+      color: #0e0e10;
+    }
+
+    .chat-sim-wrapper.light-mode .chat-header {
+      background-color: #f4f4f5;
+      border-bottom-color: #e4e4e7;
+    }
+
+    .chat-sim-wrapper.light-mode .action-btn {
+      border-color: #d4d4d8;
+      color: #3f3f46;
+    }
+
+    .chat-sim-wrapper.light-mode .action-btn:hover {
+      background: #e4e4e7;
+      color: #09090b;
+    }
+
+    .chat-sim-wrapper.light-mode .chat-box {
+      background-color: #ffffff;
+    }
+
+    .chat-sim-wrapper.light-mode .chat-line.system-msg {
+      color: #71717a;
+    }
+
+    .chat-sim-wrapper.light-mode .user-name {
+      color: #622822;
+    }
+
+    .chat-sim-wrapper.light-mode .chat-controls {
+      background-color: #f4f4f5;
+      border-top-color: #e4e4e7;
+    }
+
+    .chat-sim-wrapper.light-mode .control-label {
+      color: #71717a;
+    }
+
+    .chat-sim-wrapper.light-mode .asset-btn {
+      background: #ffffff;
+      border-color: #e4e4e7;
+    }
+
+    .chat-sim-wrapper.light-mode .badge-btn.active {
+      border-color: #622822;
+      background: #fff8f0;
+      box-shadow: 0 0 8px rgba(98, 40, 34, 0.2);
+    }
+  </style>
+
+  <style id="ldpChatEditorStyle">
+    .chat-gear-btn {
+      padding: 4px 8px;
+      font-size: 0.78rem;
+    }
+
+    .chat-ed-overlay {
+      position: fixed;
+      inset: 12px;
+      z-index: 99999;
+      background-color: #fff8f0;
+      border: 2px solid #622822;
+      border-radius: 16px;
+      box-shadow: 0 18px 44px rgba(45, 23, 20, 0.35);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #2d1714;
+    }
+
+    .chat-ed-overlay.open {
+      display: flex;
+    }
+
+    .chat-ed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background-color: #622822;
+      color: #fff8f0;
+      flex-shrink: 0;
+    }
+
+    .chat-ed-header h3 {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .chat-ed-close {
+      appearance: none;
+      background: #f77551;
+      color: #ffffff;
+      border: 1.5px solid #fff8f0;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chat-ed-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-ed-sec {
+      background: #ffffff;
+      border: 1.5px solid #e2d1c1;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .chat-ed-sec.dimmed {
+      opacity: 0.55;
+    }
+
+    .chat-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .chat-mode-pill {
+      appearance: none;
+      border: 2px solid #622822;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      background-color: #fffaf4;
+      color: #622822;
+      box-shadow: 0 3px 0 #622822;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    }
+
+    .chat-mode-pill.active {
+      background-color: #bad37e;
+      color: #622822;
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #622822;
+    }
+
+    .chat-ed-asset-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 1.6fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 8px;
+      border: 1.5px dashed #d9c4b1;
+      border-radius: 10px;
+      background: #fffcf8;
+    }
+
+    .chat-ed-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid #d9c4b1;
+      background: #18181b;
+      object-fit: contain;
+      padding: 2px;
+    }
+
+    .chat-ed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chat-ed-grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .chat-ed-lbl {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: #622822;
+      margin-bottom: 3px;
+    }
+
+    .chat-ed-inp,
+    .chat-ed-sel {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1.5px solid #d9c4b1;
+      background-color: #fffaf4;
+      color: #2d1714;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-sizing: border-box;
+    }
+
+    .chat-mini {
+      appearance: none;
+      border: 1.5px solid #622822;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      background-color: #ffffff;
+      color: #622822;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chat-mini.sage { background-color: #bad37e; }
+    .chat-mini.coral { background-color: #f77551; color: #ffffff; }
+    .chat-mini.peri { background-color: #a59efd; color: #ffffff; }
+    .chat-mini.danger { background-color: #ffe8e0; color: #9e2a1c; border-color: #9e2a1c; }
+
+    .chat-ed-footer {
+      padding: 10px 14px;
+      background-color: #fff3eb;
+      border-top: 1.5px solid #e2d1c1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .chat-ed-status {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #3d5214;
+    }
+
+    @media (max-width: 680px) {
+      .chat-mode-grid,
+      .chat-ed-grid2 {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-ed-asset-row {
+        grid-template-columns: 34px 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-sim-wrapper" id="ldpChatSimWrapper">
+    <!-- Top Bar -->
+    <div class="chat-header">
+      <div class="chat-title">
+        <span class="live-dot"></span> <span id="ldpChatTitleText">Live Chat Test Bench</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="action-btn" id="themeToggleBtn">☀️ Light Mode</button>
+        <button type="button" class="action-btn" id="clearChatBtn">Clear Chat</button>
+        <button type="button" class="action-btn chat-gear-btn" id="ldpChatGearBtn" title="Customize Mockup Mode, Badges & Emotes" aria-label="Customize chat bench">⚙️</button>
+      </div>
+    </div>
+
+    <!-- Chat Message Display Box -->
+    <div class="chat-box" id="chatBox">
+      <div class="chat-line system-msg">
+        <em id="ldpChatWelcomeText">System: Tap a badge or emote below to test how it looks in chat!</em>
+      </div>
+    </div>
+
+    <!-- Control Trays -->
+    <div class="chat-controls" id="ldpChatControls">
+      <!-- Badge Selector -->
+      <div class="control-group" id="badgeControlGroup">
+        <label class="control-label" id="ldpBadgeTrayLabel">1. Choose Sub Badge:</label>
+        <div class="asset-row" id="badgeTray"></div>
+      </div>
+
+      <!-- Emote Selector -->
+      <div class="control-group" id="emoteControlGroup">
+        <label class="control-label" id="ldpEmoteTrayLabel">2. Tap to Send Emote:</label>
+        <div class="asset-row" id="emoteTray"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= VISUAL EDITOR MODAL ================= -->
+  <div class="chat-ed-overlay" id="ldpChatEdOverlay" aria-hidden="true">
+    <div class="chat-ed-header">
+      <h3>⚙️ Edit Live Chat Mockup</h3>
+      <button type="button" class="chat-ed-close" id="ldpChatEdClose">Done ✓</button>
+    </div>
+
+    <div class="chat-ed-body">
+      <!-- 1. Mockup Preset Mode -->
+      <div class="chat-ed-sec">
+        <span class="chat-ed-lbl">1. Client Proofing Mode</span>
+        <div class="chat-mode-grid">
+          <button type="button" class="chat-mode-pill active" data-mode="both">🎭 Full (Badges + Emotes)</button>
+          <button type="button" class="chat-mode-pill" data-mode="emotes-only">👾 Emotes-Only Proof</button>
+          <button type="button" class="chat-mode-pill" data-mode="badges-only">🛡️ Badges-Only Proof</button>
+        </div>
+
+        <!-- Conditional Placeholder Options -->
+        <div id="placeholderBadgeRow" style="display:none; margin-top:4px;">
+          <label class="chat-ed-lbl" for="edPlaceholderBadge">Default Vector Badge Shape (for Emotes-Only Proof):</label>
+          <select id="edPlaceholderBadge" class="chat-ed-sel">
+            <option value="star">⭐ Flat Vector Star (Periwinkle)</option>
+            <option value="diamond">💎 Flat Vector Diamond (Sage)</option>
+            <option value="heart">💖 Flat Vector Heart (Coral)</option>
+            <option value="none">🚫 None (Username Only)</option>
+          </select>
+        </div>
+
+        <div id="placeholderEmoteRow" style="display:none; margin-top:4px;">
+          <div class="chat-ed-grid2">
+            <div>
+              <label class="chat-ed-lbl" for="edPlaceholderEmote">Default Vector Emote (for Badges-Only Proof):</label>
+              <select id="edPlaceholderEmote" class="chat-ed-sel">
+                <option value="smile">😊 Flat Vector Smiley (Sage)</option>
+                <option value="sparkle">✨ Flat Vector Sparkle (Periwinkle)</option>
+                <option value="none">🚫 Text Message Only (No Emote)</option>
+              </select>
+            </div>
+            <div>
+              <label class="chat-ed-lbl" for="edSamplePhrase">Sample Chat Message Text:</label>
+              <input type="text" id="edSamplePhrase" class="chat-ed-inp" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. General Settings -->
+      <div class="chat-ed-sec">
+        <span class="chat-ed-lbl">2. Chat Bench Labels</span>
+        <div class="chat-ed-grid2">
+          <div>
+            <label class="chat-ed-lbl" for="edChatTitle">Header Title:</label>
+            <input type="text" id="edChatTitle" class="chat-ed-inp" />
+          </div>
+          <div>
+            <label class="chat-ed-lbl" for="edChatUser">Sample Chatter Name:</label>
+            <input type="text" id="edChatUser" class="chat-ed-inp" />
+          </div>
+        </div>
+        <div>
+          <label class="chat-ed-lbl" for="edChatWelcome">System Welcome Line:</label>
+          <input type="text" id="edChatWelcome" class="chat-ed-inp" />
+        </div>
+      </div>
+
+      <!-- 3. Sub Badges -->
+      <div class="chat-ed-sec" id="edBadgesSec">
+        <div class="chat-ed-row">
+          <span class="chat-ed-lbl">3. Custom Sub Badges</span>
+          <button type="button" class="chat-mini sage" id="edAddBadgeBtn">+ Add Sub Badge</button>
+        </div>
+        <div id="edBadgesList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- 4. Emotes -->
+      <div class="chat-ed-sec" id="edEmotesSec">
+        <div class="chat-ed-row">
+          <span class="chat-ed-lbl">4. Custom Emotes</span>
+          <button type="button" class="chat-mini sage" id="edAddEmoteBtn">+ Add Emote</button>
+        </div>
+        <div id="edEmotesList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+
+    <div class="chat-ed-footer">
+      <div class="chat-ed-row" style="gap:6px;">
+        <button type="button" class="chat-mini coral" id="edSaveHtmlBtn">💾 Download Updated HTML</button>
+        <button type="button" class="chat-mini peri" id="edCopyNotionBtn">🔗 Copy Notion Embed URL (?lock=1)</button>
+        <button type="button" class="chat-mini sage" id="edCopyFwBtn">📋 Copy Fourthwall Code</button>
+        <button type="button" class="chat-mini" id="edResetBtn">↺ Reset</button>
+      </div>
+      <span class="chat-ed-status" id="edStatusMsg">Auto-saved locally</span>
+    </div>
+  </div>
+
+  <script id="ldpChatDefaultConfig" type="application/json">
+    {
+      "mode": "both",
+      "placeholderBadge": "star",
+      "placeholderEmote": "smile",
+      "samplePhrase": "Hype in the chat!!",
+      "title": "Live Chat Test Bench",
+      "username": "CozySubscriber",
+      "welcome": "System: Tap a badge or emote below to test how it looks in chat!",
+      "badges": [
+        {
+          "id": "candy-heart",
+          "title": "Candy Heart Sub Badge",
+          "url": "https://drive.google.com/thumbnail?id=18HCVFrXpFQnpGa0S9rCBa2lbaCIbRnx_&sz=w500"
+        },
+        {
+          "id": "lava-lamp",
+          "title": "Lava Lamp Sub Badge",
+          "url": "https://drive.google.com/thumbnail?id=1dC_-rGOJkqRAlYbnl-HAdF4-OnurACdW&sz=w500"
+        },
+        {
+          "id": "animal-cookie",
+          "title": "Frosted Animal Cookie Badge",
+          "url": "https://drive.google.com/thumbnail?id=1Vd48gQE2PaPhMmjOJVoVXsm6zu5_PsSt&sz=w500"
+        },
+        {
+          "id": "trippy-smiley",
+          "title": "Drippy Trippy Smiley Badge",
+          "url": "https://drive.google.com/thumbnail?id=1rWQnQFPzfZhSAAYED4kvzKoipEzE-vbj&sz=w500"
+        }
+      ],
+      "emotes": [
+        {
+          "name": "herbWiggle",
+          "url": "https://drive.google.com/thumbnail?id=1UW2UTeZQ7NdZ7kyK2NtNGqU7LL5MK-8F&sz=w750"
+        },
+        {
+          "name": "parasRAVE",
+          "url": "https://drive.google.com/thumbnail?id=1vC4DhqaLQOz7Nla3eZFI7qxRoDUdLn2N&sz=w750"
+        },
+        {
+          "name": "herbRIOT",
+          "url": "https://drive.google.com/thumbnail?id=1KjryuUz9P6lsZdfMlmt8qxq4QQVnB74S&sz=w750"
+        },
+        {
+          "name": "bisanteHYPE",
+          "url": "https://drive.google.com/thumbnail?id=1_YViCuIY_JlAtp5GUc7kdJHyZxRbimDA&sz=w750"
+        },
+        {
+          "name": "nibblerLURK",
+          "url": "https://drive.google.com/thumbnail?id=1iG_-CdYaF0TlGvm1ctc0FQ3XkPq7rFc5&sz=w750"
+        },
+        {
+          "name": "bisanteLURK",
+          "url": "https://drive.google.com/thumbnail?id=1VKKmfK1vxSgp0qXVgB3Ac64i6rNsnzj0&sz=w750"
+        },
+        {
+          "name": "yapMANDER",
+          "url": "https://drive.google.com/thumbnail?id=1T79irF6JIKCY1YK_2zOXrhQFPsl1WrHJ&sz=w750"
+        },
+        {
+          "name": "kermitBANJO",
+          "url": "https://drive.google.com/thumbnail?id=1DGiwUJ-1BnVJT0uLFP698KI53Oi0J9DT&sz=w750"
+        },
+        {
+          "name": "ladepardeeAltF4",
+          "url": "https://drive.google.com/thumbnail?id=1HJdvSc3lEK47u_J1P2NusgGe2plg5YEV&sz=w750"
+        }
+      ]
+    }
+  </script>
+
+  <script id="ldpChatMainScript">
+    (function() {
+      const STORAGE_KEY = "ldp_chat_bench_v4";
+      const defaultData = JSON.parse(document.getElementById("ldpChatDefaultConfig").textContent);
+      const clone = (o) => JSON.parse(JSON.stringify(o));
+
+      const params = new URLSearchParams(window.location.search);
+      const isLocked = params.get("lock") === "1";
+
+      const VECTOR_BADGE_SVGS = {
+        star: '<svg class="badge-icon" viewBox="0 0 24 24" aria-label="Subscriber Badge"><rect width="24" height="24" rx="5" fill="#a59efd"/><path d="M12 4.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#ffffff"/></svg>',
+        diamond: '<svg class="badge-icon" viewBox="0 0 24 24" aria-label="Subscriber Badge"><rect width="24" height="24" rx="5" fill="#bad37e"/><polygon points="12,4 19,12 12,20 5,12" fill="#622822"/></svg>',
+        heart: '<svg class="badge-icon" viewBox="0 0 24 24" aria-label="Subscriber Badge"><rect width="24" height="24" rx="5" fill="#f77551"/><path d="M12 19.2s-6.5-4.2-6.5-8.9A3.7 3.7 0 0 1 9.2 6.6c1.3 0 2.3.6 2.8 1.5.5-.9 1.5-1.5 2.8-1.5a3.7 3.7 0 0 1 3.7 3.7c0 4.7-6.5 8.9-6.5 8.9z" fill="#ffffff"/></svg>'
+      };
+
+      const VECTOR_EMOTE_SVGS = {
+        smile: {
+          name: "cozySmile",
+          svg: '<svg class="chat-emote" viewBox="0 0 28 28" aria-label="cozySmile"><circle cx="14" cy="14" r="12" fill="#bad37e"/><circle cx="10" cy="11.5" r="1.7" fill="#622822"/><circle cx="18" cy="11.5" r="1.7" fill="#622822"/><path d="M9.5 16.5c1.2 2.2 7.8 2.2 9 0" stroke="#622822" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>'
+        },
+        sparkle: {
+          name: "studioSparkle",
+          svg: '<svg class="chat-emote" viewBox="0 0 28 28" aria-label="studioSparkle"><rect x="2" y="2" width="24" height="24" rx="7" fill="#a59efd"/><path d="M14 5l2.1 6.9L23 14l-6.9 2.1L14 23l-2.1-6.9L5 14l6.9-2.1z" fill="#ffffff"/></svg>'
+        }
+      };
+
+      let data = clone(defaultData);
+      if (!isLocked) {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && Array.isArray(parsed.badges) && Array.isArray(parsed.emotes)) data = parsed;
+          }
+        } catch (e) {}
+      }
+
+      const saveLocal = () => {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+      };
+
+      const wrapper = document.getElementById("ldpChatSimWrapper");
+      const gearBtn = document.getElementById("ldpChatGearBtn");
+      const titleEl = document.getElementById("ldpChatTitleText");
+      const chatBox = document.getElementById("chatBox");
+      const badgeGroup = document.getElementById("badgeControlGroup");
+      const emoteGroup = document.getElementById("emoteControlGroup");
+      const badgeTray = document.getElementById("badgeTray");
+      const emoteTray = document.getElementById("emoteTray");
+      const badgeLabelEl = document.getElementById("ldpBadgeTrayLabel");
+      const emoteLabelEl = document.getElementById("ldpEmoteTrayLabel");
+
+      if (isLocked && gearBtn) {
+        gearBtn.style.display = "none";
+      }
+
+      let activeBadgeIdx = 0;
+
+      function getBadgeMarkup() {
+        const mode = data.mode || "both";
+        if (mode === "emotes-only") {
+          const ph = data.placeholderBadge || "star";
+          if (ph === "none") return "";
+          return VECTOR_BADGE_SVGS[ph] || VECTOR_BADGE_SVGS.star;
+        }
+        const b = data.badges[activeBadgeIdx];
+        if (!b) return "";
+        return `<img class="badge-icon" src="${b.url}" alt="${b.title}" />`;
+      }
+
+      function appendChatLine(customEmote) {
+        const line = document.createElement("div");
+        line.className = "chat-line";
+        const badgeHtml = getBadgeMarkup();
+
+        let bodyHtml = "";
+        if (customEmote) {
+          bodyHtml = `<span>${customEmote.name}</span> <img class="chat-emote" src="${customEmote.url}" alt="${customEmote.name}" />`;
+        } else {
+          const phKey = data.placeholderEmote || "smile";
+          const phrase = data.samplePhrase || "Hype in the chat!!";
+          if (phKey !== "none" && VECTOR_EMOTE_SVGS[phKey]) {
+            bodyHtml = `<span>${phrase}</span> ${VECTOR_EMOTE_SVGS[phKey].svg}`;
+          } else {
+            bodyHtml = `<span>${phrase}</span>`;
+          }
+        }
+
+        line.innerHTML = `${badgeHtml} <span class="user-name">${data.username || "CozySubscriber"}:</span> ${bodyHtml}`;
+        chatBox.appendChild(line);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      function renderBench() {
+        if (activeBadgeIdx >= data.badges.length) activeBadgeIdx = Math.max(0, data.badges.length - 1);
+
+        titleEl.textContent = data.title;
+        const welcomeEl = document.getElementById("ldpChatWelcomeText");
+        if (welcomeEl) welcomeEl.textContent = data.welcome;
+
+        const mode = data.mode || "both";
+        if (mode === "emotes-only") {
+          badgeGroup.style.display = "none";
+          emoteGroup.style.display = "flex";
+          emoteLabelEl.textContent = "Tap an Emote to Test in Chat:";
+        } else if (mode === "badges-only") {
+          badgeGroup.style.display = "flex";
+          emoteGroup.style.display = "none";
+          badgeLabelEl.textContent = "Tap a Sub Badge to Test in Chat:";
+        } else {
+          badgeGroup.style.display = "flex";
+          emoteGroup.style.display = "flex";
+          badgeLabelEl.textContent = "1. Choose Sub Badge:";
+          emoteLabelEl.textContent = "2. Tap to Send Emote:";
+        }
+
+        badgeTray.innerHTML = "";
+        data.badges.forEach((b, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "asset-btn badge-btn" + (idx === activeBadgeIdx ? " active" : "");
+          btn.dataset.badge = b.id || ("badge-" + idx);
+          btn.title = b.title;
+          btn.innerHTML = `<img src="${b.url}" alt="${b.title}" />`;
+          badgeTray.appendChild(btn);
+        });
+
+        emoteTray.innerHTML = "";
+        data.emotes.forEach(em => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "asset-btn emote-btn";
+          btn.dataset.emoteName = em.name;
+          btn.dataset.emoteUrl = em.url;
+          btn.title = em.name;
+          btn.innerHTML = `<img src="${em.url}" alt="${em.name} Emote" />`;
+          emoteTray.appendChild(btn);
+        });
+      }
+
+      wrapper.addEventListener("click", function(e) {
+        if (e.target.closest("#clearChatBtn")) {
+          e.preventDefault();
+          chatBox.innerHTML = `<div class="chat-line system-msg"><em>System: Chat cleared! Tap below to test again.</em></div>`;
+          return;
+        }
+
+        const themeBtn = e.target.closest("#themeToggleBtn");
+        if (themeBtn) {
+          e.preventDefault();
+          wrapper.classList.toggle("light-mode");
+          themeBtn.textContent = wrapper.classList.contains("light-mode") ? "🌙 Dark Mode" : "☀️ Light Mode";
+          return;
+        }
+
+        const badgeBtn = e.target.closest(".badge-btn");
+        if (badgeBtn) {
+          e.preventDefault();
+          const allBadges = Array.from(wrapper.querySelectorAll(".badge-btn"));
+          allBadges.forEach(b => b.classList.remove("active"));
+          badgeBtn.classList.add("active");
+          activeBadgeIdx = Math.max(0, allBadges.indexOf(badgeBtn));
+          if (data.mode === "badges-only") {
+            appendChatLine(null);
+          }
+          return;
+        }
+
+        const emoteBtn = e.target.closest(".emote-btn");
+        if (emoteBtn) {
+          e.preventDefault();
+          const emoteImg = emoteBtn.querySelector("img");
+          if (!emoteImg) return;
+          appendChatLine({
+            name: emoteBtn.getAttribute("data-emote-name") || emoteImg.alt || "Emote",
+            url: emoteImg.src
+          });
+        }
+      });
+
+      /* ================= EDITOR LOGIC ================= */
+      const overlay = document.getElementById("ldpChatEdOverlay");
+      const closeBtn = document.getElementById("ldpChatEdClose");
+      const modePills = overlay.querySelectorAll(".chat-mode-pill");
+      const placeholderBadgeRow = document.getElementById("placeholderBadgeRow");
+      const placeholderEmoteRow = document.getElementById("placeholderEmoteRow");
+      const edPlaceholderBadge = document.getElementById("edPlaceholderBadge");
+      const edPlaceholderEmote = document.getElementById("edPlaceholderEmote");
+      const edSamplePhrase = document.getElementById("edSamplePhrase");
+      const edBadgesSec = document.getElementById("edBadgesSec");
+      const edEmotesSec = document.getElementById("edEmotesSec");
+
+      const edChatTitle = document.getElementById("edChatTitle");
+      const edChatUser = document.getElementById("edChatUser");
+      const edChatWelcome = document.getElementById("edChatWelcome");
+      const edBadgesList = document.getElementById("edBadgesList");
+      const edEmotesList = document.getElementById("edEmotesList");
+      const edAddBadgeBtn = document.getElementById("edAddBadgeBtn");
+      const edAddEmoteBtn = document.getElementById("edAddEmoteBtn");
+      const edSaveHtmlBtn = document.getElementById("edSaveHtmlBtn");
+      const edCopyNotionBtn = document.getElementById("edCopyNotionBtn");
+      const edCopyFwBtn = document.getElementById("edCopyFwBtn");
+      const edResetBtn = document.getElementById("edResetBtn");
+      const edStatusMsg = document.getElementById("edStatusMsg");
+
+      function flash(msg) {
+        edStatusMsg.textContent = msg;
+        setTimeout(() => { edStatusMsg.textContent = "Auto-saved locally"; }, 2800);
+      }
+
+      function syncModeUI() {
+        const m = data.mode || "both";
+        modePills.forEach(p => p.classList.toggle("active", p.dataset.mode === m));
+        placeholderBadgeRow.style.display = m === "emotes-only" ? "block" : "none";
+        placeholderEmoteRow.style.display = m === "badges-only" ? "block" : "none";
+        edBadgesSec.classList.toggle("dimmed", m === "emotes-only");
+        edEmotesSec.classList.toggle("dimmed", m === "badges-only");
+      }
+
+      function buildAssetEditorRow(list, idx, nameKey, placeholderName) {
+        const item = list[idx];
+        const row = document.createElement("div");
+        row.className = "chat-ed-asset-row";
+
+        const thumb = document.createElement("img");
+        thumb.className = "chat-ed-thumb";
+        thumb.src = item.url;
+        thumb.alt = item[nameKey];
+
+        const nameInp = document.createElement("input");
+        nameInp.type = "text";
+        nameInp.className = "chat-ed-inp";
+        nameInp.value = item[nameKey];
+        nameInp.placeholder = placeholderName;
+        nameInp.addEventListener("input", () => {
+          item[nameKey] = nameInp.value;
+          saveLocal();
+          renderBench();
+        });
+
+        const urlInp = document.createElement("input");
+        urlInp.type = "url";
+        urlInp.className = "chat-ed-inp";
+        urlInp.value = item.url;
+        urlInp.placeholder = "Image URL (Drive thumbnail or PNG/GIF)";
+        urlInp.addEventListener("input", () => {
+          item.url = urlInp.value;
+          thumb.src = urlInp.value;
+          saveLocal();
+          renderBench();
+        });
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.gap = "4px";
+
+        if (idx > 0) {
+          const up = document.createElement("button");
+          up.type = "button";
+          up.className = "chat-mini";
+          up.textContent = "↑";
+          up.addEventListener("click", () => {
+            const tmp = list[idx - 1];
+            list[idx - 1] = list[idx];
+            list[idx] = tmp;
+            saveLocal();
+            renderEditor();
+            renderBench();
+          });
+          actions.appendChild(up);
+        }
+
+        if (idx < list.length - 1) {
+          const dn = document.createElement("button");
+          dn.type = "button";
+          dn.className = "chat-mini";
+          dn.textContent = "↓";
+          dn.addEventListener("click", () => {
+            const tmp = list[idx + 1];
+            list[idx + 1] = list[idx];
+            list[idx] = tmp;
+            saveLocal();
+            renderEditor();
+            renderBench();
+          });
+          actions.appendChild(dn);
+        }
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "chat-mini danger";
+        del.textContent = "✕";
+        del.addEventListener("click", () => {
+          list.splice(idx, 1);
+          saveLocal();
+          renderEditor();
+          renderBench();
+        });
+        actions.appendChild(del);
+
+        row.append(thumb, nameInp, urlInp, actions);
+        return row;
+      }
+
+      function renderEditor() {
+        edPlaceholderBadge.value = data.placeholderBadge || "star";
+        edPlaceholderEmote.value = data.placeholderEmote || "smile";
+        edSamplePhrase.value = data.samplePhrase || "Hype in the chat!!";
+        edChatTitle.value = data.title;
+        edChatUser.value = data.username;
+        edChatWelcome.value = data.welcome;
+        syncModeUI();
+
+        edBadgesList.innerHTML = "";
+        data.badges.forEach((_, idx) => {
+          edBadgesList.appendChild(buildAssetEditorRow(data.badges, idx, "title", "Badge Title"));
+        });
+
+        edEmotesList.innerHTML = "";
+        data.emotes.forEach((_, idx) => {
+          edEmotesList.appendChild(buildAssetEditorRow(data.emotes, idx, "name", "Emote Name (e.g. herbWiggle)"));
+        });
+      }
+
+      if (gearBtn) {
+        gearBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          overlay.classList.add("open");
+          overlay.setAttribute("aria-hidden", "false");
+          renderEditor();
+        });
+      }
+
+      closeBtn.addEventListener("click", () => {
+        overlay.classList.remove("open");
+        overlay.setAttribute("aria-hidden", "true");
+        renderBench();
+      });
+
+      modePills.forEach(pill => {
+        pill.addEventListener("click", () => {
+          data.mode = pill.dataset.mode;
+          if (data.mode === "emotes-only") {
+            data.welcome = "System: Tap any emote below to test how it looks in chat!";
+          } else if (data.mode === "badges-only") {
+            data.welcome = "System: Tap any sub badge below to test how it looks in chat!";
+          } else {
+            data.welcome = "System: Tap a badge or emote below to test how it looks in chat!";
+          }
+          edChatWelcome.value = data.welcome;
+          saveLocal();
+          syncModeUI();
+          renderBench();
+        });
+      });
+
+      edPlaceholderBadge.addEventListener("change", () => {
+        data.placeholderBadge = edPlaceholderBadge.value;
+        saveLocal();
+      });
+
+      edPlaceholderEmote.addEventListener("change", () => {
+        data.placeholderEmote = edPlaceholderEmote.value;
+        saveLocal();
+      });
+
+      edSamplePhrase.addEventListener("input", () => {
+        data.samplePhrase = edSamplePhrase.value;
+        saveLocal();
+      });
+
+      [edChatTitle, edChatUser, edChatWelcome].forEach(el => {
+        el.addEventListener("input", () => {
+          data.title = edChatTitle.value;
+          data.username = edChatUser.value;
+          data.welcome = edChatWelcome.value;
+          saveLocal();
+          renderBench();
+        });
+      });
+
+      edAddBadgeBtn.addEventListener("click", () => {
+        data.badges.push({
+          id: "badge-" + Date.now().toString(36),
+          title: "New Sub Badge",
+          url: "https://drive.google.com/thumbnail?id=18HCVFrXpFQnpGa0S9rCBa2lbaCIbRnx_&sz=w500"
+        });
+        saveLocal();
+        renderEditor();
+        renderBench();
+        flash("New sub badge added!");
+      });
+
+      edAddEmoteBtn.addEventListener("click", () => {
+        data.emotes.push({
+          name: "newEmote",
+          url: "https://drive.google.com/thumbnail?id=1UW2UTeZQ7NdZ7kyK2NtNGqU7LL5MK-8F&sz=w750"
+        });
+        saveLocal();
+        renderEditor();
+        renderBench();
+        flash("New emote added!");
+      });
+
+      // 1. Download Full Standalone HTML (for GitHub Pages + Notion Client Portal)
+      edSaveHtmlBtn.addEventListener("click", () => {
+        const docClone = document.documentElement.cloneNode(true);
+        const overlayClone = docClone.querySelector("#ldpChatEdOverlay");
+        if (overlayClone) {
+          overlayClone.classList.remove("open");
+          overlayClone.setAttribute("aria-hidden", "true");
+        }
+        const cfgClone = docClone.querySelector("#ldpChatDefaultConfig");
+        if (cfgClone) {
+          const safeJson = JSON.stringify(data, null, 2).replace(/<\//g, "<\\/");
+          cfgClone.textContent = "\n    " + safeJson.replace(/\n/g, "\n    ") + "\n  ";
+        }
+        const pathPart = window.location.pathname.split("/").pop();
+        const fileName = (pathPart && pathPart.endsWith(".html")) ? pathPart : "chat-test-bench.html";
+
+        const htmlString = "<!DOCTYPE html>\n" + docClone.outerHTML;
+        const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        flash("✅ Downloaded " + fileName + "!");
+      });
+
+      // 2. Copy Locked Notion Embed URL (?lock=1)
+      edCopyNotionBtn.addEventListener("click", async () => {
+        const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+        const pathPart = window.location.pathname.split("/").pop();
+        const fileName = (pathPart && pathPart.endsWith(".html")) ? pathPart : "chat-test-bench.html";
+        const targetUrl = isHttp
+          ? (window.location.origin + window.location.pathname + "?lock=1")
+          : ("https://YOUR-USERNAME.github.io/YOUR-REPO/" + fileName + "?lock=1");
+
+        try {
+          await navigator.clipboard.writeText(targetUrl);
+          flash(isHttp ? "✅ Locked Notion embed URL copied!" : "✅ Template ?lock=1 URL copied!");
+        } catch (e) {
+          prompt("Copy your Notion embed URL:", targetUrl);
+        }
+      });
+
+      // 3. Copy Clean Fourthwall Snippet (Fragment only, no gear, no <html>/<body>)
+      edCopyFwBtn.addEventListener("click", async () => {
+        const wrapClone = wrapper.cloneNode(true);
+        wrapClone.removeAttribute("id");
+        const gearClone = wrapClone.querySelector("#ldpChatGearBtn");
+        if (gearClone) gearClone.remove();
+
+        const m = data.mode || "both";
+        if (m === "emotes-only") {
+          const bg = wrapClone.querySelector("#badgeControlGroup");
+          if (bg) bg.remove();
+        } else if (m === "badges-only") {
+          const eg = wrapClone.querySelector("#emoteControlGroup");
+          if (eg) eg.remove();
+        }
+
+        const baseCss = document.getElementById("ldpChatBaseStyle").outerHTML;
+        const runtimeCfg = JSON.stringify({
+          mode: m,
+          username: data.username || "CozySubscriber",
+          samplePhrase: data.samplePhrase || "Hype in the chat!!",
+          fixedBadgeSvg: m === "emotes-only" && data.placeholderBadge !== "none"
+            ? (VECTOR_BADGE_SVGS[data.placeholderBadge] || VECTOR_BADGE_SVGS.star)
+            : "",
+          fixedEmoteSvg: m === "badges-only" && data.placeholderEmote !== "none" && VECTOR_EMOTE_SVGS[data.placeholderEmote]
+            ? VECTOR_EMOTE_SVGS[data.placeholderEmote].svg
+            : ""
+        }).replace(/<\//g, "<\\/");
+
+        const cleanScript = `<script>
+(function() {
+  const cfg = ${runtimeCfg};
+  const initChatSim = function() {
+    const wrappers = document.querySelectorAll('.chat-sim-wrapper');
+    wrappers.forEach(wrapper => {
+      if (wrapper.dataset.simInitialized) return;
+      wrapper.dataset.simInitialized = "true";
+      const chatBox = wrapper.querySelector('#chatBox');
+      let activeBadgeUrl = '';
+      let activeBadgeAlt = '';
+
+      if (cfg.mode !== 'emotes-only') {
+        const initialBadgeImg = wrapper.querySelector('.badge-btn.active img') || wrapper.querySelector('.badge-btn img');
+        if (initialBadgeImg) {
+          activeBadgeUrl = initialBadgeImg.src;
+          activeBadgeAlt = initialBadgeImg.alt;
+        }
+      }
+
+      function postLine(emoteObj) {
+        const line = document.createElement('div');
+        line.className = 'chat-line';
+        const badgeHtml = cfg.mode === 'emotes-only'
+          ? cfg.fixedBadgeSvg
+          : (activeBadgeUrl ? '<img class="badge-icon" src="' + activeBadgeUrl + '" alt="' + activeBadgeAlt + '" />' : '');
+        const bodyHtml = emoteObj
+          ? '<span>' + emoteObj.name + '</span> <img class="chat-emote" src="' + emoteObj.url + '" alt="' + emoteObj.name + '" />'
+          : ('<span>' + cfg.samplePhrase + '</span> ' + cfg.fixedEmoteSvg);
+        line.innerHTML = badgeHtml + ' <span class="user-name">' + cfg.username + ':</span> ' + bodyHtml;
+        chatBox.appendChild(line);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      wrapper.addEventListener('click', function(e) {
+        if (e.target.closest('#clearChatBtn')) {
+          e.preventDefault();
+          chatBox.innerHTML = '<div class="chat-line system-msg"><em>System: Chat cleared! Tap below to test again.</em></div>';
+          return;
+        }
+        const themeBtn = e.target.closest('#themeToggleBtn');
+        if (themeBtn) {
+          e.preventDefault();
+          wrapper.classList.toggle('light-mode');
+          themeBtn.textContent = wrapper.classList.contains('light-mode') ? '🌙 Dark Mode' : '☀️ Light Mode';
+          return;
+        }
+        const badgeBtn = e.target.closest('.badge-btn');
+        if (badgeBtn) {
+          e.preventDefault();
+          wrapper.querySelectorAll('.badge-btn').forEach(b => b.classList.remove('active'));
+          badgeBtn.classList.add('active');
+          const img = badgeBtn.querySelector('img');
+          if (img) {
+            activeBadgeUrl = img.src;
+            activeBadgeAlt = img.alt;
+          }
+          if (cfg.mode === 'badges-only') postLine(null);
+          return;
+        }
+        const emoteBtn = e.target.closest('.emote-btn');
+        if (emoteBtn) {
+          e.preventDefault();
+          const emoteImg = emoteBtn.querySelector('img');
+          if (!emoteImg) return;
+          postLine({
+            name: emoteBtn.getAttribute('data-emote-name') || emoteImg.alt || 'Emote',
+            url: emoteImg.src
+          });
+        }
+      });
+    });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChatSim);
+  } else {
+    initChatSim();
+  }
+})();
+<\/script>`;
+
+        const fullSnippet = `${wrapClone.outerHTML}\n\n${baseCss}\n\n${cleanScript}`;
+        try {
+          await navigator.clipboard.writeText(fullSnippet);
+          flash("✅ Clean Fourthwall HTML copied!");
+        } catch (e) {
+          prompt("Copy your clean Fourthwall Custom HTML snippet:", fullSnippet);
+        }
+      });
+
+      edResetBtn.addEventListener("click", () => {
+        data = clone(defaultData);
+        activeBadgeIdx = 0;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        renderEditor();
+        renderBench();
+        flash("↺ Reset to original base");
+      });
+
+      renderBench();
+    })();
+  </script>
+</body>
+</html>
