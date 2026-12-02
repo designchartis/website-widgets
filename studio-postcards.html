@@ -1,0 +1,790 @@
+<div class="ldp-cards-wrapper" ontouchstart="">
+  <button type="button" class="ldp-cards-gear" id="ldpCardsGear" title="Customize Studio Postcards" aria-label="Customize postcards">⚙️</button>
+
+  <div class="ldp-cards-header">
+    <span class="ldp-cards-badge" id="ldpCardsBadge">Shop &amp; Workshop</span>
+    <h3 id="ldpCardsTitle">What We Can Create Together</h3>
+    <p class="ldp-cards-sub" id="ldpCardsSub">
+      LaDeParDee Studio acts as both an independent shop for original creations and a collaborative workshop for small businesses, streamers, and indie projects. <strong>Tap any postcard to flip it!</strong>
+    </p>
+  </div>
+
+  <div class="ldp-flip-grid" id="ldpFlipGrid"></div>
+</div>
+
+<!-- ================= VISUAL EDITOR MODAL ================= -->
+<div class="ldp-cards-ed-overlay" id="ldpCardsEdOverlay" aria-hidden="true">
+  <div class="ldp-cards-ed-header">
+    <h3>⚙️ Edit Studio Postcards</h3>
+    <button type="button" class="ldp-cards-ed-close" id="ldpCardsEdClose">Done ✓</button>
+  </div>
+
+  <div class="ldp-cards-ed-body">
+    <!-- 1. Section Header -->
+    <div class="ldp-cards-ed-sec">
+      <span class="ldp-cards-ed-lbl">1. Section Header</span>
+      <div class="ldp-cards-ed-grid2">
+        <div>
+          <label class="ldp-cards-ed-lbl" for="edCardsBadge">Top Badge:</label>
+          <input type="text" id="edCardsBadge" class="ldp-cards-ed-inp" />
+        </div>
+        <div>
+          <label class="ldp-cards-ed-lbl" for="edCardsTitle">Heading:</label>
+          <input type="text" id="edCardsTitle" class="ldp-cards-ed-inp" />
+        </div>
+      </div>
+      <div>
+        <label class="ldp-cards-ed-lbl" for="edCardsSub">Subtitle (supports &lt;strong&gt;):</label>
+        <textarea id="edCardsSub" class="ldp-cards-ed-txt" style="min-height: 48px;"></textarea>
+      </div>
+    </div>
+
+    <!-- 2. Flip Postcards -->
+    <div class="ldp-cards-ed-sec">
+      <div class="ldp-cards-ed-row">
+        <span class="ldp-cards-ed-lbl">2. Flip Postcards</span>
+        <button type="button" class="ldp-cards-mini sage" id="edAddCardBtn">+ Add Postcard</button>
+      </div>
+      <div id="edCardsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <div class="ldp-cards-ed-footer">
+    <div class="ldp-cards-ed-row" style="gap:6px;">
+      <button type="button" class="ldp-cards-mini coral" id="edCopyFwBtn">📋 Copy Clean Fourthwall Code</button>
+      <button type="button" class="ldp-cards-mini sage" id="edSaveHtmlBtn">💾 Save Editable HTML</button>
+      <button type="button" class="ldp-cards-mini" id="edResetBtn">↺ Reset Default</button>
+    </div>
+    <span class="ldp-cards-ed-status" id="edStatusMsg">Auto-saved locally</span>
+  </div>
+</div>
+
+<script id="ldpCardsDefaultConfig" type="application/json">
+  {
+    "badge": "Shop & Workshop",
+    "title": "What We Can Create Together",
+    "sub": "LaDeParDee Studio acts as both an independent shop for original creations and a collaborative workshop for small businesses, streamers, and indie projects. <strong>Tap any postcard to flip it!</strong>",
+    "cards": [
+      {
+        "emoji": "🕯️",
+        "tone": "front-peach",
+        "title": "Custom Packaging & Branding",
+        "hint": "Tap to flip ↻",
+        "desc": "Distinctive labels, crafted goods packaging, album covers, and book illustrations that capture your product's soul.",
+        "linkText": "See Packaging Work →",
+        "linkUrl": "/pages/commissions_work"
+      },
+      {
+        "emoji": "👾",
+        "tone": "front-peri",
+        "title": "Streamer & Community Assets",
+        "hint": "Tap to flip ↻",
+        "desc": "Custom overlays, emotes, badges, and graphics designed to help content creators express themselves and build community.",
+        "linkText": "Test Live Emotes →",
+        "linkUrl": "/pages/commissions_work"
+      },
+      {
+        "emoji": "🧩",
+        "tone": "front-sage",
+        "title": "User-Friendly Templates",
+        "hint": "Tap to flip ↻",
+        "desc": "Approachable digital assets designed specifically to help less tech-savvy individuals express their own creativity with confidence.",
+        "linkText": "Browse Digital Goods →",
+        "linkUrl": "/collections/all"
+      },
+      {
+        "emoji": "🛍️",
+        "tone": "front-cream",
+        "title": "Personal Art & Merch",
+        "hint": "Tap to flip ↻",
+        "desc": "Digital downloads, art prints, cards, apparel, and cozy goods thrown into the ether for everyone to enjoy.",
+        "linkText": "Visit the Shop →",
+        "linkUrl": "/collections/all"
+      }
+    ]
+  }
+</script>
+
+<style id="ldpCardsBaseStyle">
+  .ldp-cards-wrapper {
+    position: relative;
+    max-width: 950px;
+    margin: 1rem auto;
+    padding: 24px 20px;
+    background-color: #fff8f0;
+    border: 2px solid #622822;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(98, 40, 34, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #2d1714;
+    box-sizing: border-box;
+  }
+
+  .ldp-cards-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .ldp-cards-badge {
+    display: inline-block;
+    background-color: #bad37e;
+    color: #622822;
+    font-weight: 800;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .ldp-cards-header h3 {
+    font-size: 1.35rem;
+    color: #622822;
+    margin: 0 0 6px 0;
+    font-weight: 800;
+  }
+
+  .ldp-cards-sub {
+    font-size: 0.88rem;
+    color: #523531;
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  .ldp-cards-sub strong {
+    color: #622822;
+  }
+
+  .ldp-flip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* 3D Flip Container */
+  .ldp-flip-card {
+    perspective: 1000px;
+    cursor: pointer;
+    min-height: 205px;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ldp-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 205px;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+
+  .ldp-flip-card.flipped .ldp-flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .ldp-flip-front,
+  .ldp-flip-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    border: 2px solid #622822;
+    padding: 20px;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 4px 0 #622822;
+  }
+
+  /* Front Pastel Tints */
+  .front-peach { background-color: #ffe8e0; }
+  .front-peri  { background-color: #ebe9fe; }
+  .front-sage  { background-color: #eef6dc; }
+  .front-cream { background-color: #ffffff; }
+
+  .ldp-card-emoji {
+    font-size: 2.1rem;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+
+  .ldp-flip-front h4 {
+    margin: 0 0 12px 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #622822;
+  }
+
+  .ldp-flip-hint {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #622822;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1.5px solid #622822;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* Back Side */
+  .ldp-flip-back {
+    background-color: #ffffff;
+    transform: rotateY(180deg);
+    justify-content: space-between;
+  }
+
+  .ldp-flip-back h5 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #622822;
+  }
+
+  .ldp-flip-back p {
+    margin: 8px 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #422926;
+  }
+
+  .ldp-card-link {
+    display: inline-block;
+    background-color: #f77551;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1.5px solid #622822;
+    transition: background-color 0.15s ease;
+  }
+
+  .ldp-card-link:hover {
+    background-color: #e05e3a;
+  }
+
+  @media (max-width: 640px) {
+    .ldp-flip-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ldp-flip-card,
+    .ldp-flip-inner {
+      min-height: 195px;
+    }
+  }
+</style>
+
+<style id="ldpCardsEditorStyle">
+  .ldp-cards-gear {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    appearance: none;
+    background: #fffaf4;
+    border: 1.5px solid #622822;
+    border-radius: 999px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.65;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .ldp-cards-gear:hover {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  .ldp-cards-ed-overlay {
+    position: fixed;
+    inset: 14px;
+    z-index: 99999;
+    background-color: #fff8f0;
+    border: 2px solid #622822;
+    border-radius: 16px;
+    box-shadow: 0 18px 44px rgba(45, 23, 20, 0.35);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #2d1714;
+  }
+
+  .ldp-cards-ed-overlay.open {
+    display: flex;
+  }
+
+  .ldp-cards-ed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #622822;
+    color: #fff8f0;
+    flex-shrink: 0;
+  }
+
+  .ldp-cards-ed-header h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .ldp-cards-ed-close {
+    appearance: none;
+    background: #f77551;
+    color: #ffffff;
+    border: 1.5px solid #fff8f0;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .ldp-cards-ed-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ldp-cards-ed-sec {
+    background: #ffffff;
+    border: 1.5px solid #e2d1c1;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ldp-cards-ed-box {
+    border: 1.5px dashed #d9c4b1;
+    background: #fffcf8;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .ldp-cards-ed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ldp-cards-ed-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .ldp-cards-ed-grid3 {
+    display: grid;
+    grid-template-columns: 76px 1fr 1fr;
+    gap: 8px;
+  }
+
+  .ldp-cards-ed-lbl {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #622822;
+    margin-bottom: 3px;
+  }
+
+  .ldp-cards-ed-inp,
+  .ldp-cards-ed-sel,
+  .ldp-cards-ed-txt {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1.5px solid #d9c4b1;
+    background-color: #fffaf4;
+    color: #2d1714;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-sizing: border-box;
+  }
+
+  .ldp-cards-ed-txt {
+    resize: vertical;
+    min-height: 54px;
+  }
+
+  .ldp-cards-mini {
+    appearance: none;
+    border: 1.5px solid #622822;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    background-color: #ffffff;
+    color: #622822;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ldp-cards-mini.sage { background-color: #bad37e; }
+  .ldp-cards-mini.coral { background-color: #f77551; color: #ffffff; }
+  .ldp-cards-mini.danger { background-color: #ffe8e0; color: #9e2a1c; border-color: #9e2a1c; }
+
+  .ldp-cards-ed-footer {
+    padding: 10px 14px;
+    background-color: #fff3eb;
+    border-top: 1.5px solid #e2d1c1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .ldp-cards-ed-status {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #3d5214;
+  }
+
+  @media (max-width: 680px) {
+    .ldp-cards-ed-grid2,
+    .ldp-cards-ed-grid3 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    const STORAGE_KEY = "ldp_studio_postcards_v1";
+    const defaultData = JSON.parse(document.getElementById("ldpCardsDefaultConfig").textContent);
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+
+    let data = clone(defaultData);
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.cards)) data = parsed;
+      }
+    } catch (e) {}
+
+    const saveLocal = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    };
+
+    const wrapper = document.querySelector(".ldp-cards-wrapper");
+    const badgeEl = document.getElementById("ldpCardsBadge");
+    const titleEl = document.getElementById("ldpCardsTitle");
+    const subEl = document.getElementById("ldpCardsSub");
+    const gridEl = document.getElementById("ldpFlipGrid");
+
+    function bindFlipBehavior(container) {
+      container.querySelectorAll(".ldp-flip-card").forEach(card => {
+        if (card.dataset.init) return;
+        card.dataset.init = "true";
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return;
+          card.classList.toggle("flipped");
+        });
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            card.classList.toggle("flipped");
+          }
+        });
+      });
+    }
+
+    function renderSection() {
+      badgeEl.textContent = data.badge;
+      titleEl.textContent = data.title;
+      subEl.innerHTML = data.sub;
+
+      gridEl.innerHTML = "";
+      data.cards.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "ldp-flip-card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-label", `Flip ${item.title} card`);
+
+        const linkHtml = item.linkText && item.linkUrl
+          ? `<a href="${item.linkUrl}" class="ldp-card-link">${item.linkText}</a>`
+          : "";
+
+        card.innerHTML = `
+          <div class="ldp-flip-inner">
+            <div class="ldp-flip-front ${item.tone || "front-peach"}">
+              <span class="ldp-card-emoji">${item.emoji}</span>
+              <h4>${item.title}</h4>
+              <span class="ldp-flip-hint">${item.hint || "Tap to flip ↻"}</span>
+            </div>
+            <div class="ldp-flip-back">
+              <h5>${item.title}</h5>
+              <p>${item.desc}</p>
+              ${linkHtml}
+            </div>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      });
+
+      bindFlipBehavior(gridEl);
+    }
+
+    /* ================= EDITOR LOGIC ================= */
+    const gearBtn = document.getElementById("ldpCardsGear");
+    const overlay = document.getElementById("ldpCardsEdOverlay");
+    const closeBtn = document.getElementById("ldpCardsEdClose");
+    const edBadge = document.getElementById("edCardsBadge");
+    const edTitle = document.getElementById("edCardsTitle");
+    const edSub = document.getElementById("edCardsSub");
+    const edCardsList = document.getElementById("edCardsList");
+    const edAddCardBtn = document.getElementById("edAddCardBtn");
+    const edCopyFwBtn = document.getElementById("edCopyFwBtn");
+    const edSaveHtmlBtn = document.getElementById("edSaveHtmlBtn");
+    const edResetBtn = document.getElementById("edResetBtn");
+    const edStatusMsg = document.getElementById("edStatusMsg");
+
+    function flash(msg) {
+      edStatusMsg.textContent = msg;
+      setTimeout(() => { edStatusMsg.textContent = "Auto-saved locally"; }, 2600);
+    }
+
+    function renderEditor() {
+      edBadge.value = data.badge;
+      edTitle.value = data.title;
+      edSub.value = data.sub;
+
+      edCardsList.innerHTML = "";
+      data.cards.forEach((item, idx) => {
+        const box = document.createElement("div");
+        box.className = "ldp-cards-ed-box";
+
+        const top = document.createElement("div");
+        top.className = "ldp-cards-ed-row";
+        top.innerHTML = `<span class="ldp-cards-ed-lbl">Postcard #${idx + 1}</span>`;
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "ldp-cards-mini danger";
+        del.textContent = "✕ Delete";
+        del.addEventListener("click", () => {
+          data.cards.splice(idx, 1);
+          saveLocal();
+          renderEditor();
+          renderSection();
+        });
+        top.appendChild(del);
+
+        const row1 = document.createElement("div");
+        row1.className = "ldp-cards-ed-grid3";
+
+        const emInp = document.createElement("input");
+        emInp.type = "text";
+        emInp.className = "ldp-cards-ed-inp";
+        emInp.value = item.emoji;
+        emInp.placeholder = "Emoji";
+        emInp.addEventListener("input", () => { item.emoji = emInp.value; saveLocal(); renderSection(); });
+
+        const titleInp = document.createElement("input");
+        titleInp.type = "text";
+        titleInp.className = "ldp-cards-ed-inp";
+        titleInp.value = item.title;
+        titleInp.placeholder = "Postcard Title";
+        titleInp.addEventListener("input", () => { item.title = titleInp.value; saveLocal(); renderSection(); });
+
+        const toneSel = document.createElement("select");
+        toneSel.className = "ldp-cards-ed-sel";
+        [
+          { val: "front-peach", lbl: "Front Color: Peach" },
+          { val: "front-peri", lbl: "Front Color: Periwinkle" },
+          { val: "front-sage", lbl: "Front Color: Sage" },
+          { val: "front-cream", lbl: "Front Color: Cream" }
+        ].forEach(o => {
+          const opt = document.createElement("option");
+          opt.value = o.val;
+          opt.textContent = o.lbl;
+          if (item.tone === o.val) opt.selected = true;
+          toneSel.appendChild(opt);
+        });
+        toneSel.addEventListener("change", () => { item.tone = toneSel.value; saveLocal(); renderSection(); });
+
+        row1.append(emInp, titleInp, toneSel);
+
+        const descTxt = document.createElement("textarea");
+        descTxt.className = "ldp-cards-ed-txt";
+        descTxt.value = item.desc;
+        descTxt.placeholder = "Back side description...";
+        descTxt.addEventListener("input", () => { item.desc = descTxt.value; saveLocal(); renderSection(); });
+
+        const row2 = document.createElement("div");
+        row2.className = "ldp-cards-ed-grid2";
+
+        const btnTxtInp = document.createElement("input");
+        btnTxtInp.type = "text";
+        btnTxtInp.className = "ldp-cards-ed-inp";
+        btnTxtInp.value = item.linkText;
+        btnTxtInp.placeholder = "Button Text (e.g. Visit the Shop →)";
+        btnTxtInp.addEventListener("input", () => { item.linkText = btnTxtInp.value; saveLocal(); renderSection(); });
+
+        const btnUrlInp = document.createElement("input");
+        btnUrlInp.type = "text";
+        btnUrlInp.className = "ldp-cards-ed-inp";
+        btnUrlInp.value = item.linkUrl;
+        btnUrlInp.placeholder = "Link URL (e.g. /collections/all)";
+        btnUrlInp.addEventListener("input", () => { item.linkUrl = btnUrlInp.value; saveLocal(); renderSection(); });
+
+        row2.append(btnTxtInp, btnUrlInp);
+        box.append(top, row1, descTxt, row2);
+        edCardsList.appendChild(box);
+      });
+    }
+
+    gearBtn.addEventListener("click", () => {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      renderEditor();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      renderSection();
+    });
+
+    [edBadge, edTitle, edSub].forEach(el => {
+      el.addEventListener("input", () => {
+        data.badge = edBadge.value;
+        data.title = edTitle.value;
+        data.sub = edSub.value;
+        saveLocal();
+        renderSection();
+      });
+    });
+
+    edAddCardBtn.addEventListener("click", () => {
+      data.cards.push({
+        emoji: "✨",
+        tone: "front-peach",
+        title: "New Studio Offering",
+        hint: "Tap to flip ↻",
+        desc: "Describe what this creative service or collection is all about!",
+        linkText: "Explore More →",
+        linkUrl: "/collections/all"
+      });
+      saveLocal();
+      renderEditor();
+      renderSection();
+      flash("New postcard added!");
+    });
+
+    edCopyFwBtn.addEventListener("click", async () => {
+      const wrapClone = wrapper.cloneNode(true);
+      const gearClone = wrapClone.querySelector("#ldpCardsGear");
+      if (gearClone) gearClone.remove();
+
+      const baseCss = document.getElementById("ldpCardsBaseStyle").outerHTML;
+      const cleanScript = `<script>
+(function() {
+  const cards = document.querySelectorAll('.ldp-flip-card');
+  cards.forEach(card => {
+    if (card.dataset.init) return;
+    card.dataset.init = "true";
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      card.classList.toggle('flipped');
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.classList.toggle('flipped');
+      }
+    });
+  });
+})();
+<\/script>`;
+
+      const fullSnippet = `${wrapClone.outerHTML}\n\n${baseCss}\n\n${cleanScript}`;
+      try {
+        await navigator.clipboard.writeText(fullSnippet);
+        flash("✅ Clean Fourthwall HTML copied!");
+      } catch (e) {
+        prompt("Copy your clean Fourthwall Custom HTML snippet:", fullSnippet);
+      }
+    });
+
+    edSaveHtmlBtn.addEventListener("click", () => {
+      const out = document.createElement("div");
+      const wrapClone = wrapper.cloneNode(true);
+      const overlayClone = overlay.cloneNode(true);
+      overlayClone.classList.remove("open");
+      overlayClone.setAttribute("aria-hidden", "true");
+      const cfgClone = document.getElementById("ldpCardsDefaultConfig").cloneNode(true);
+      cfgClone.textContent = "\n  " + JSON.stringify(data, null, 2).replace(/\n/g, "\n  ") + "\n";
+
+      out.append(
+        wrapClone,
+        document.createTextNode("\n\n"),
+        overlayClone,
+        document.createTextNode("\n\n"),
+        cfgClone,
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpCardsBaseStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpCardsEditorStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.currentScript.cloneNode(true)
+      );
+
+      const blob = new Blob([out.innerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "studio-postcards.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flash("✅ Saved updated studio-postcards.html!");
+    });
+
+    edResetBtn.addEventListener("click", () => {
+      data = clone(defaultData);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderEditor();
+      renderSection();
+      flash("↺ Reset to original base");
+    });
+
+    renderSection();
+  })();
+</script>

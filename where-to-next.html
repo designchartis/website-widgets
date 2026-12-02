@@ -1,0 +1,623 @@
+<div class="ldp-portal-wrapper" ontouchstart="">
+  <button type="button" class="ldp-portal-gear" id="ldpPortalGear" title="Customize Portal Links" aria-label="Customize links">⚙️</button>
+
+  <p class="ldp-portal-thanks" id="ldpPortalThanks">
+    Thank you for stopping by—whether you’re picking out a framed print for your home or embarking on a custom design journey, I’m glad you’re here! ✨
+  </p>
+
+  <div class="ldp-portal-links" id="ldpPortalLinks"></div>
+</div>
+
+<!-- ================= VISUAL EDITOR MODAL ================= -->
+<div class="ldp-portal-ed-overlay" id="ldpPortalEdOverlay" aria-hidden="true">
+  <div class="ldp-portal-ed-header">
+    <h3>⚙️ Edit "Where to Next?" Portal</h3>
+    <button type="button" class="ldp-portal-ed-close" id="ldpPortalEdClose">Done ✓</button>
+  </div>
+
+  <div class="ldp-portal-ed-body">
+    <!-- 1. Thank-You Message -->
+    <div class="ldp-portal-ed-sec">
+      <label class="ldp-portal-ed-lbl" for="edPortalThanks">1. Closing Thank-You Message:</label>
+      <textarea id="edPortalThanks" class="ldp-portal-ed-txt"></textarea>
+    </div>
+
+    <!-- 2. Portal Buttons -->
+    <div class="ldp-portal-ed-sec">
+      <div class="ldp-portal-ed-row">
+        <span class="ldp-portal-ed-lbl">2. Portal Buttons</span>
+        <button type="button" class="ldp-portal-mini sage" id="edAddBtnBtn">+ Add Button</button>
+      </div>
+      <div id="edBtnsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <div class="ldp-portal-ed-footer">
+    <div class="ldp-portal-ed-row" style="gap:6px;">
+      <button type="button" class="ldp-portal-mini coral" id="edCopyFwBtn">📋 Copy Clean Fourthwall Code</button>
+      <button type="button" class="ldp-portal-mini sage" id="edSaveHtmlBtn">💾 Save Editable HTML</button>
+      <button type="button" class="ldp-portal-mini" id="edResetBtn">↺ Reset Default</button>
+    </div>
+    <span class="ldp-portal-ed-status" id="edStatusMsg">Auto-saved locally</span>
+  </div>
+</div>
+
+<script id="ldpPortalDefaultConfig" type="application/json">
+  {
+    "thanks": "Thank you for stopping by—whether you’re picking out a framed print for your home or embarking on a custom design journey, I’m glad you’re here! ✨",
+    "buttons": [
+      {
+        "label": "🛍️ Browse the Shop",
+        "url": "/collections/all",
+        "style": "coral",
+        "newTab": false
+      },
+      {
+        "label": "💌 Commissions & Work",
+        "url": "/pages/commissions_work",
+        "style": "sage",
+        "newTab": false
+      },
+      {
+        "label": "🧵 Threads",
+        "url": "https://www.threads.net/@ladepardee.studio",
+        "style": "white",
+        "newTab": true
+      },
+      {
+        "label": "📸 Instagram",
+        "url": "https://www.instagram.com/ladepardee.studio",
+        "style": "white",
+        "newTab": true
+      },
+      {
+        "label": "📌 Pinterest",
+        "url": "https://www.pinterest.com/ladepardeestudio",
+        "style": "white",
+        "newTab": true
+      }
+    ]
+  }
+</script>
+
+<style id="ldpPortalBaseStyle">
+  .ldp-portal-wrapper {
+    position: relative;
+    max-width: 950px;
+    margin: 1rem auto;
+    padding: 22px 20px 26px;
+    background-color: #fff8f0;
+    border-radius: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .ldp-portal-thanks {
+    max-width: 640px;
+    margin: 0 auto 18px auto;
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: #622822;
+  }
+
+  .ldp-portal-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .ldp-portal-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-decoration: none;
+    border: 2px solid #622822;
+    box-shadow: 0 4px 0 #622822;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ldp-portal-btn.coral {
+    background-color: #f77551;
+    color: #ffffff;
+  }
+
+  .ldp-portal-btn.sage {
+    background-color: #bad37e;
+    color: #622822;
+  }
+
+  .ldp-portal-btn.peri {
+    background-color: #a59efd;
+    color: #ffffff;
+  }
+
+  .ldp-portal-btn.white {
+    background-color: #ffffff;
+    color: #622822;
+  }
+
+  .ldp-portal-btn:hover {
+    transform: translateY(1px);
+    box-shadow: 0 3px 0 #622822;
+  }
+
+  .ldp-portal-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #622822;
+  }
+
+  @media (max-width: 560px) {
+    .ldp-portal-btn {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+</style>
+
+<style id="ldpPortalEditorStyle">
+  .ldp-portal-gear {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    appearance: none;
+    background: #fffaf4;
+    border: 1.5px solid #622822;
+    border-radius: 999px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.65;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .ldp-portal-gear:hover {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  .ldp-portal-ed-overlay {
+    position: fixed;
+    inset: 14px;
+    z-index: 99999;
+    background-color: #fff8f0;
+    border: 2px solid #622822;
+    border-radius: 16px;
+    box-shadow: 0 18px 44px rgba(45, 23, 20, 0.35);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #2d1714;
+    text-align: left;
+  }
+
+  .ldp-portal-ed-overlay.open {
+    display: flex;
+  }
+
+  .ldp-portal-ed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #622822;
+    color: #fff8f0;
+    flex-shrink: 0;
+  }
+
+  .ldp-portal-ed-header h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .ldp-portal-ed-close {
+    appearance: none;
+    background: #f77551;
+    color: #ffffff;
+    border: 1.5px solid #fff8f0;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .ldp-portal-ed-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ldp-portal-ed-sec {
+    background: #ffffff;
+    border: 1.5px solid #e2d1c1;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ldp-portal-ed-box {
+    border: 1.5px dashed #d9c4b1;
+    background: #fffcf8;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .ldp-portal-ed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ldp-portal-ed-grid3 {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 140px;
+    gap: 8px;
+  }
+
+  .ldp-portal-ed-lbl {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #622822;
+    margin-bottom: 3px;
+  }
+
+  .ldp-portal-ed-inp,
+  .ldp-portal-ed-sel,
+  .ldp-portal-ed-txt {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1.5px solid #d9c4b1;
+    background-color: #fffaf4;
+    color: #2d1714;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-sizing: border-box;
+  }
+
+  .ldp-portal-ed-txt {
+    resize: vertical;
+    min-height: 54px;
+  }
+
+  .ldp-portal-ed-chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #422926;
+    cursor: pointer;
+  }
+
+  .ldp-portal-mini {
+    appearance: none;
+    border: 1.5px solid #622822;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    background-color: #ffffff;
+    color: #622822;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ldp-portal-mini.sage { background-color: #bad37e; }
+  .ldp-portal-mini.coral { background-color: #f77551; color: #ffffff; }
+  .ldp-portal-mini.danger { background-color: #ffe8e0; color: #9e2a1c; border-color: #9e2a1c; }
+
+  .ldp-portal-ed-footer {
+    padding: 10px 14px;
+    background-color: #fff3eb;
+    border-top: 1.5px solid #e2d1c1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .ldp-portal-ed-status {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #3d5214;
+  }
+
+  @media (max-width: 680px) {
+    .ldp-portal-ed-grid3 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    const STORAGE_KEY = "ldp_portal_next_v1";
+    const defaultData = JSON.parse(document.getElementById("ldpPortalDefaultConfig").textContent);
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+
+    let data = clone(defaultData);
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.buttons)) data = parsed;
+      }
+    } catch (e) {}
+
+    const saveLocal = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    };
+
+    const wrapper = document.querySelector(".ldp-portal-wrapper");
+    const thanksEl = document.getElementById("ldpPortalThanks");
+    const linksEl = document.getElementById("ldpPortalLinks");
+
+    function renderSection() {
+      thanksEl.innerHTML = data.thanks;
+      linksEl.innerHTML = "";
+
+      data.buttons.forEach(btn => {
+        const a = document.createElement("a");
+        a.href = btn.url || "#";
+        a.className = `ldp-portal-btn ${btn.style || "white"}`;
+        a.textContent = btn.label;
+        if (btn.newTab) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        linksEl.appendChild(a);
+      });
+    }
+
+    /* ================= EDITOR LOGIC ================= */
+    const gearBtn = document.getElementById("ldpPortalGear");
+    const overlay = document.getElementById("ldpPortalEdOverlay");
+    const closeBtn = document.getElementById("ldpPortalEdClose");
+    const edPortalThanks = document.getElementById("edPortalThanks");
+    const edBtnsList = document.getElementById("edBtnsList");
+    const edAddBtnBtn = document.getElementById("edAddBtnBtn");
+    const edCopyFwBtn = document.getElementById("edCopyFwBtn");
+    const edSaveHtmlBtn = document.getElementById("edSaveHtmlBtn");
+    const edResetBtn = document.getElementById("edResetBtn");
+    const edStatusMsg = document.getElementById("edStatusMsg");
+
+    function flash(msg) {
+      edStatusMsg.textContent = msg;
+      setTimeout(() => { edStatusMsg.textContent = "Auto-saved locally"; }, 2600);
+    }
+
+    function renderEditor() {
+      edPortalThanks.value = data.thanks;
+      edBtnsList.innerHTML = "";
+
+      data.buttons.forEach((btn, idx) => {
+        const box = document.createElement("div");
+        box.className = "ldp-portal-ed-box";
+
+        const top = document.createElement("div");
+        top.className = "ldp-portal-ed-row";
+        top.innerHTML = `<span class="ldp-portal-ed-lbl">Button #${idx + 1}</span>`;
+
+        const controls = document.createElement("div");
+        controls.style.display = "flex";
+        controls.style.gap = "5px";
+
+        if (idx > 0) {
+          const up = document.createElement("button");
+          up.type = "button";
+          up.className = "ldp-portal-mini";
+          up.textContent = "↑";
+          up.title = "Move Left / Up";
+          up.addEventListener("click", () => {
+            const temp = data.buttons[idx - 1];
+            data.buttons[idx - 1] = data.buttons[idx];
+            data.buttons[idx] = temp;
+            saveLocal();
+            renderEditor();
+            renderSection();
+          });
+          controls.appendChild(up);
+        }
+
+        if (idx < data.buttons.length - 1) {
+          const down = document.createElement("button");
+          down.type = "button";
+          down.className = "ldp-portal-mini";
+          down.textContent = "↓";
+          down.title = "Move Right / Down";
+          down.addEventListener("click", () => {
+            const temp = data.buttons[idx + 1];
+            data.buttons[idx + 1] = data.buttons[idx];
+            data.buttons[idx] = temp;
+            saveLocal();
+            renderEditor();
+            renderSection();
+          });
+          controls.appendChild(down);
+        }
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "ldp-portal-mini danger";
+        del.textContent = "✕ Delete";
+        del.addEventListener("click", () => {
+          data.buttons.splice(idx, 1);
+          saveLocal();
+          renderEditor();
+          renderSection();
+        });
+        controls.appendChild(del);
+        top.appendChild(controls);
+
+        const grid = document.createElement("div");
+        grid.className = "ldp-portal-ed-grid3";
+
+        const lblInp = document.createElement("input");
+        lblInp.type = "text";
+        lblInp.className = "ldp-portal-ed-inp";
+        lblInp.value = btn.label;
+        lblInp.placeholder = "Button Text (e.g. 🛍️ Shop)";
+        lblInp.addEventListener("input", () => { btn.label = lblInp.value; saveLocal(); renderSection(); });
+
+        const urlInp = document.createElement("input");
+        urlInp.type = "text";
+        urlInp.className = "ldp-portal-ed-inp";
+        urlInp.value = btn.url;
+        urlInp.placeholder = "URL (/collections/all or https://...)";
+        urlInp.addEventListener("input", () => { btn.url = urlInp.value; saveLocal(); renderSection(); });
+
+        const styleSel = document.createElement("select");
+        styleSel.className = "ldp-portal-ed-sel";
+        [
+          { val: "coral", lbl: "Color: Coral" },
+          { val: "sage", lbl: "Color: Sage" },
+          { val: "peri", lbl: "Color: Periwinkle" },
+          { val: "white", lbl: "Color: White" }
+        ].forEach(o => {
+          const opt = document.createElement("option");
+          opt.value = o.val;
+          opt.textContent = o.lbl;
+          if (btn.style === o.val) opt.selected = true;
+          styleSel.appendChild(opt);
+        });
+        styleSel.addEventListener("change", () => { btn.style = styleSel.value; saveLocal(); renderSection(); });
+
+        grid.append(lblInp, urlInp, styleSel);
+
+        const chkLabel = document.createElement("label");
+        chkLabel.className = "ldp-portal-ed-chk";
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = !!btn.newTab;
+        chk.addEventListener("change", () => { btn.newTab = chk.checked; saveLocal(); renderSection(); });
+        chkLabel.append(chk, document.createTextNode("Open link in new browser tab (recommended for external socials)"));
+
+        box.append(top, grid, chkLabel);
+        edBtnsList.appendChild(box);
+      });
+    }
+
+    gearBtn.addEventListener("click", () => {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      renderEditor();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      renderSection();
+    });
+
+    edPortalThanks.addEventListener("input", () => {
+      data.thanks = edPortalThanks.value;
+      saveLocal();
+      renderSection();
+    });
+
+    edAddBtnBtn.addEventListener("click", () => {
+      data.buttons.push({
+        label: "✨ New Link",
+        url: "https://",
+        style: "white",
+        newTab: true
+      });
+      saveLocal();
+      renderEditor();
+      renderSection();
+      flash("New button added!");
+    });
+
+    edCopyFwBtn.addEventListener("click", async () => {
+      const wrapClone = wrapper.cloneNode(true);
+      const gearClone = wrapClone.querySelector("#ldpPortalGear");
+      if (gearClone) gearClone.remove();
+
+      const baseCss = document.getElementById("ldpPortalBaseStyle").outerHTML;
+      const fullSnippet = `${wrapClone.outerHTML}\n\n${baseCss}`;
+      try {
+        await navigator.clipboard.writeText(fullSnippet);
+        flash("✅ Clean Fourthwall HTML copied!");
+      } catch (e) {
+        prompt("Copy your clean Fourthwall Custom HTML snippet:", fullSnippet);
+      }
+    });
+
+    edSaveHtmlBtn.addEventListener("click", () => {
+      const out = document.createElement("div");
+      const wrapClone = wrapper.cloneNode(true);
+      const overlayClone = overlay.cloneNode(true);
+      overlayClone.classList.remove("open");
+      overlayClone.setAttribute("aria-hidden", "true");
+      const cfgClone = document.getElementById("ldpPortalDefaultConfig").cloneNode(true);
+      cfgClone.textContent = "\n  " + JSON.stringify(data, null, 2).replace(/\n/g, "\n  ") + "\n";
+
+      out.append(
+        wrapClone,
+        document.createTextNode("\n\n"),
+        overlayClone,
+        document.createTextNode("\n\n"),
+        cfgClone,
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpPortalBaseStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpPortalEditorStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.currentScript.cloneNode(true)
+      );
+
+      const blob = new Blob([out.innerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "where-to-next.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flash("✅ Saved updated where-to-next.html!");
+    });
+
+    edResetBtn.addEventListener("click", () => {
+      data = clone(defaultData);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderEditor();
+      renderSection();
+      flash("↺ Reset to original base");
+    });
+
+    renderSection();
+  })();
+</script>
