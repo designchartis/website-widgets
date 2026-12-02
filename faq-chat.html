@@ -1,0 +1,951 @@
+<div class="ldp-chatfaq-wrapper" id="ldpFaqWrapper" ontouchstart="">
+  <!-- Cozy Messaging Header -->
+  <div class="ldp-chatfaq-top">
+    <div class="ldp-chatfaq-profile">
+      <span class="ldp-chatfaq-avatar" id="ldpFaqAvatar">🎨</span>
+      <div>
+        <div class="ldp-chatfaq-name" id="ldpFaqName">Ask LaDeParDee Studio</div>
+        <div class="ldp-chatfaq-status"><span class="ldp-online-dot"></span> <span id="ldpFaqStatus">Online • Tap a question below!</span></div>
+      </div>
+    </div>
+    <div class="ldp-chatfaq-actions">
+      <button type="button" class="ldp-chatfaq-reset" id="ldpFaqReset">Clear</button>
+      <button type="button" class="ldp-chatfaq-gear" id="ldpFaqGear" title="Customize FAQ Chat" aria-label="Customize FAQ chat">⚙️</button>
+    </div>
+  </div>
+
+  <!-- Chat Messages Stream -->
+  <div class="ldp-chatfaq-feed" id="ldpFaqFeed">
+    <div class="ldp-msg studio">
+      <div class="ldp-bubble" id="ldpFaqInitialBubble">
+        Hey there! 👋 Curious about pricing, revisions, or files before filling out the form? Tap a question below and I’ll text you the details!
+      </div>
+    </div>
+  </div>
+
+  <!-- Tap-to-Ask Question Pills -->
+  <div class="ldp-chatfaq-prompts" id="ldpFaqPrompts">
+    <button type="button" class="ldp-prompt-btn" data-q="0">💸 How does payment work?</button>
+    <button type="button" class="ldp-prompt-btn" data-q="1">✏️ How many revisions?</button>
+    <button type="button" class="ldp-prompt-btn" data-q="2">📦 File formats &amp; AI policy?</button>
+  </div>
+</div>
+
+<!-- ================= VISUAL EDITOR MODAL ================= -->
+<div class="ldp-faq-ed-overlay" id="ldpFaqEdOverlay" aria-hidden="true">
+  <div class="ldp-faq-ed-header">
+    <h3>⚙️ Edit "Ask LaDeParDee Studio" FAQ Chat</h3>
+    <button type="button" class="ldp-faq-ed-close" id="ldpFaqEdClose">Done ✓</button>
+  </div>
+
+  <div class="ldp-faq-ed-body">
+    <!-- 1. Profile & Greeting Bubbles -->
+    <div class="ldp-faq-ed-sec">
+      <span class="ldp-faq-ed-lbl">1. Header Profile &amp; Greeting Messages</span>
+      <div class="ldp-faq-ed-grid3">
+        <div>
+          <label class="ldp-faq-ed-lbl" for="edFaqAvatar">Avatar Emoji:</label>
+          <input type="text" id="edFaqAvatar" class="ldp-faq-ed-inp" />
+        </div>
+        <div>
+          <label class="ldp-faq-ed-lbl" for="edFaqName">Header Name:</label>
+          <input type="text" id="edFaqName" class="ldp-faq-ed-inp" />
+        </div>
+        <div>
+          <label class="ldp-faq-ed-lbl" for="edFaqClearLabel">Clear Button Text:</label>
+          <input type="text" id="edFaqClearLabel" class="ldp-faq-ed-inp" />
+        </div>
+      </div>
+      <div>
+        <label class="ldp-faq-ed-lbl" for="edFaqStatus">Online Status Line:</label>
+        <input type="text" id="edFaqStatus" class="ldp-faq-ed-inp" />
+      </div>
+      <div>
+        <label class="ldp-faq-ed-lbl" for="edFaqGreeting">Initial Studio Greeting Bubble:</label>
+        <textarea id="edFaqGreeting" class="ldp-faq-ed-txt"></textarea>
+      </div>
+      <div>
+        <label class="ldp-faq-ed-lbl" for="edFaqClearedMsg">Message Shown After Clicking Clear:</label>
+        <input type="text" id="edFaqClearedMsg" class="ldp-faq-ed-inp" />
+      </div>
+    </div>
+
+    <!-- 2. Question Pills & Replies -->
+    <div class="ldp-faq-ed-sec">
+      <div class="ldp-faq-ed-row">
+        <span class="ldp-faq-ed-lbl">2. Tap-to-Ask Questions &amp; Studio Replies (HTML &lt;strong&gt; supported)</span>
+        <button type="button" class="ldp-faq-mini sage" id="edAddFaqBtn">+ Add Question</button>
+      </div>
+      <div id="edFaqList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <div class="ldp-faq-ed-footer">
+    <div class="ldp-faq-ed-row" style="gap:6px;">
+      <button type="button" class="ldp-faq-mini coral" id="edCopyFwBtn">📋 Copy Clean Fourthwall Code</button>
+      <button type="button" class="ldp-faq-mini sage" id="edSaveHtmlBtn">💾 Save Editable HTML</button>
+      <button type="button" class="ldp-faq-mini" id="edResetBtn">↺ Reset Default</button>
+    </div>
+    <span class="ldp-faq-ed-status" id="edStatusMsg">Auto-saved locally</span>
+  </div>
+</div>
+
+<script id="ldpFaqDefaultConfig" type="application/json">
+  {
+    "avatar": "🎨",
+    "name": "Ask LaDeParDee Studio",
+    "status": "Online • Tap a question below!",
+    "clearLabel": "Clear",
+    "greeting": "Hey there! 👋 Curious about pricing, revisions, or files before filling out the form? Tap a question below and I’ll text you the details!",
+    "clearedMsg": "Chat cleared! 👋 Tap any question below whenever you're ready.",
+    "qaPairs": [
+      {
+        "pill": "💸 How does payment work?",
+        "q": "💸 How does payment work?",
+        "a": "For projects <strong>$50 and over</strong>, a <strong>50% upfront deposit</strong> reserves your spot on my schedule and kicks off sketching, with the remaining <strong>50% due before final files are delivered</strong>. For smaller commissions <strong>under $50</strong> (like single emotes or quick edits), <strong>100% payment is due upfront</strong> so we can jump straight in!"
+      },
+      {
+        "pill": "✏️ How many revisions?",
+        "q": "✏️ How many revisions do I get?",
+        "a": "Every commission includes <strong>three rounds of revisions</strong> during the sketch and color phases so we can tweak details easily before final export. Additional major changes later on can always be added for a small fee!"
+      },
+      {
+        "pill": "📦 File formats & AI policy?",
+        "q": "📦 What file formats do I get—and is it 100% AI-free?",
+        "a": "Stream assets come as transparent PNGs and animated GIFs sized and ready for Twitch, KICK, YouTube, and Discord. Packaging and print projects include print-ready vector files with proper bleeds and dielines. Every single piece is <strong>100% human-made</strong> across my studio toolkit (Procreate, Affinity, Inkscape, Aseprite &amp; more)—<strong>zero AI generative tools are ever used!</strong>"
+      }
+    ]
+  }
+</script>
+
+<style id="ldpFaqBaseStyle">
+  .ldp-chatfaq-wrapper {
+    max-width: 950px;
+    margin: 1.5rem auto;
+    background-color: #fff8f0; /* Warm Vanilla Cream */
+    border: 2px solid #622822; /* Terracotta Border */
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(98, 40, 34, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .ldp-chatfaq-top {
+    background-color: #622822; /* Terracotta Header */
+    color: #fff8f0;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ldp-chatfaq-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ldp-chatfaq-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #f77551;
+    border: 2px solid #fff8f0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .ldp-chatfaq-name {
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+
+  .ldp-chatfaq-status {
+    font-size: 0.75rem;
+    color: #bad37e;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .ldp-online-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #bad37e;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .ldp-chatfaq-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ldp-chatfaq-reset {
+    background: transparent;
+    border: 1.5px solid rgba(255, 248, 240, 0.4);
+    color: #fff8f0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .ldp-chatfaq-reset:hover {
+    background-color: rgba(255, 248, 240, 0.15);
+  }
+
+  /* Message Stream */
+  .ldp-chatfaq-feed {
+    padding: 18px;
+    max-height: 310px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #fff8f0;
+  }
+
+  .ldp-msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 82%;
+    animation: ldpBubblePop 0.22s ease;
+  }
+
+  @keyframes ldpBubblePop {
+    from { opacity: 0; transform: translateY(6px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .ldp-msg.studio {
+    align-self: flex-start;
+  }
+
+  .ldp-msg.visitor {
+    align-self: flex-end;
+  }
+
+  .ldp-bubble {
+    padding: 11px 15px;
+    border-radius: 16px;
+    font-size: 0.89rem;
+    line-height: 1.5;
+    border: 1.5px solid #622822;
+  }
+
+  .ldp-msg.studio .ldp-bubble {
+    background-color: #ffffff;
+    color: #2d1714;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 3px 0 rgba(98, 40, 34, 0.1);
+  }
+
+  .ldp-msg.studio .ldp-bubble strong {
+    color: #622822;
+  }
+
+  .ldp-msg.visitor .ldp-bubble {
+    background-color: #a59efd; /* Soft Periwinkle */
+    color: #ffffff;
+    font-weight: 700;
+    border-bottom-right-radius: 4px;
+  }
+
+  /* Typing Dots */
+  .ldp-typing-dots {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px 2px;
+  }
+
+  .ldp-typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #622822;
+    animation: ldpDotBounce 1s infinite ease-in-out;
+  }
+
+  .ldp-typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+  .ldp-typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes ldpDotBounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+    40% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  /* Bottom Prompt Tray */
+  .ldp-chatfaq-prompts {
+    background-color: #f6ebde;
+    border-top: 2px solid #e6d5c3;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .ldp-prompt-btn {
+    background-color: #ffffff;
+    color: #622822;
+    border: 2px solid #622822;
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: 0.83rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #622822;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ldp-prompt-btn:hover {
+    background-color: #fff3eb;
+  }
+
+  .ldp-prompt-btn.asked {
+    background-color: #bad37e;
+  }
+
+  .ldp-prompt-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #622822;
+  }
+
+  @media (max-width: 560px) {
+    .ldp-msg {
+      max-width: 90%;
+    }
+
+    .ldp-prompt-btn {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>
+
+<style id="ldpFaqEditorStyle">
+  .ldp-chatfaq-gear {
+    background: rgba(255, 248, 240, 0.12);
+    border: 1.5px solid rgba(255, 248, 240, 0.4);
+    color: #fff8f0;
+    font-size: 0.78rem;
+    padding: 3px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .ldp-chatfaq-gear:hover {
+    background-color: rgba(255, 248, 240, 0.25);
+  }
+
+  .ldp-faq-ed-overlay {
+    position: fixed;
+    inset: 14px;
+    z-index: 100000;
+    background-color: #fff8f0;
+    border: 2px solid #622822;
+    border-radius: 16px;
+    box-shadow: 0 18px 44px rgba(45, 23, 20, 0.35);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #2d1714;
+  }
+
+  .ldp-faq-ed-overlay.open {
+    display: flex;
+  }
+
+  .ldp-faq-ed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #622822;
+    color: #fff8f0;
+    flex-shrink: 0;
+  }
+
+  .ldp-faq-ed-header h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .ldp-faq-ed-close {
+    appearance: none;
+    background: #f77551;
+    color: #ffffff;
+    border: 1.5px solid #fff8f0;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .ldp-faq-ed-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ldp-faq-ed-sec {
+    background: #ffffff;
+    border: 1.5px solid #e2d1c1;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ldp-faq-ed-box {
+    border: 1.5px dashed #d9c4b1;
+    background: #fffcf8;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .ldp-faq-ed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ldp-faq-ed-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .ldp-faq-ed-grid3 {
+    display: grid;
+    grid-template-columns: 80px 1fr 110px;
+    gap: 8px;
+  }
+
+  .ldp-faq-ed-lbl {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #622822;
+    margin-bottom: 3px;
+  }
+
+  .ldp-faq-ed-inp,
+  .ldp-faq-ed-txt {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1.5px solid #d9c4b1;
+    background-color: #fffaf4;
+    color: #2d1714;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-sizing: border-box;
+  }
+
+  .ldp-faq-ed-txt {
+    resize: vertical;
+    min-height: 54px;
+  }
+
+  .ldp-faq-mini {
+    appearance: none;
+    border: 1.5px solid #622822;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    background-color: #ffffff;
+    color: #622822;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ldp-faq-mini.sage { background-color: #bad37e; }
+  .ldp-faq-mini.coral { background-color: #f77551; color: #ffffff; }
+  .ldp-faq-mini.danger { background-color: #ffe8e0; color: #9e2a1c; border-color: #9e2a1c; }
+
+  .ldp-faq-ed-footer {
+    padding: 10px 14px;
+    background-color: #fff3eb;
+    border-top: 1.5px solid #e2d1c1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .ldp-faq-ed-status {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #3d5214;
+  }
+
+  @media (max-width: 640px) {
+    .ldp-faq-ed-grid2,
+    .ldp-faq-ed-grid3 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script id="ldpFaqMainScript">
+  (function() {
+    const STORAGE_KEY = "ldp_faq_chat_v1";
+    const defaultData = JSON.parse(document.getElementById("ldpFaqDefaultConfig").textContent);
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+
+    let data = clone(defaultData);
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.qaPairs) && parsed.qaPairs.length) data = parsed;
+      }
+    } catch (e) {}
+
+    const saveLocal = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    };
+
+    const wrapper = document.getElementById("ldpFaqWrapper");
+    const avatarEl = document.getElementById("ldpFaqAvatar");
+    const nameEl = document.getElementById("ldpFaqName");
+    const statusEl = document.getElementById("ldpFaqStatus");
+    const resetBtn = document.getElementById("ldpFaqReset");
+    const feed = document.getElementById("ldpFaqFeed");
+    const promptsWrap = document.getElementById("ldpFaqPrompts");
+
+    let isTyping = false;
+    let typingTimer = null;
+
+    function addBubble(sender, html) {
+      const msg = document.createElement("div");
+      msg.className = "ldp-msg " + sender;
+      msg.innerHTML = '<div class="ldp-bubble">' + html + '</div>';
+      feed.appendChild(msg);
+      feed.scrollTop = feed.scrollHeight;
+      return msg;
+    }
+
+    function triggerQuestion(idx, btnEl) {
+      if (isTyping) return;
+      const item = data.qaPairs[idx];
+      if (!item) return;
+
+      if (btnEl) btnEl.classList.add("asked");
+      addBubble("visitor", item.q || item.pill);
+
+      isTyping = true;
+      const typingBubble = addBubble("studio", '<div class="ldp-typing-dots"><span></span><span></span><span></span></div>');
+
+      typingTimer = setTimeout(() => {
+        typingBubble.remove();
+        addBubble("studio", item.a);
+        isTyping = false;
+      }, 380);
+    }
+
+    function renderFaq(resetFeed) {
+      avatarEl.textContent = data.avatar || "🎨";
+      nameEl.textContent = data.name;
+      statusEl.textContent = data.status;
+      resetBtn.textContent = data.clearLabel || "Clear";
+
+      if (resetFeed) {
+        if (typingTimer) clearTimeout(typingTimer);
+        isTyping = false;
+        feed.innerHTML =
+          '<div class="ldp-msg studio">' +
+          '<div class="ldp-bubble" id="ldpFaqInitialBubble">' + data.greeting + '</div>' +
+          '</div>';
+      } else {
+        const initB = document.getElementById("ldpFaqInitialBubble");
+        if (initB) initB.innerHTML = data.greeting;
+      }
+
+      promptsWrap.innerHTML = "";
+      data.qaPairs.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ldp-prompt-btn";
+        btn.dataset.q = String(idx);
+        btn.textContent = item.pill || item.q;
+        btn.addEventListener("click", () => triggerQuestion(idx, btn));
+        promptsWrap.appendChild(btn);
+      });
+    }
+
+    resetBtn.addEventListener("click", function() {
+      if (typingTimer) clearTimeout(typingTimer);
+      isTyping = false;
+      promptsWrap.querySelectorAll(".ldp-prompt-btn").forEach(b => b.classList.remove("asked"));
+      feed.innerHTML =
+        '<div class="ldp-msg studio">' +
+        '<div class="ldp-bubble">' + (data.clearedMsg || "Chat cleared! 👋 Tap any question below whenever you're ready.") + '</div>' +
+        '</div>';
+    });
+
+    /* ================= EDITOR LOGIC ================= */
+    const gearBtn = document.getElementById("ldpFaqGear");
+    const overlay = document.getElementById("ldpFaqEdOverlay");
+    const closeBtn = document.getElementById("ldpFaqEdClose");
+
+    const edFaqAvatar = document.getElementById("edFaqAvatar");
+    const edFaqName = document.getElementById("edFaqName");
+    const edFaqClearLabel = document.getElementById("edFaqClearLabel");
+    const edFaqStatus = document.getElementById("edFaqStatus");
+    const edFaqGreeting = document.getElementById("edFaqGreeting");
+    const edFaqClearedMsg = document.getElementById("edFaqClearedMsg");
+    const edFaqList = document.getElementById("edFaqList");
+    const edAddFaqBtn = document.getElementById("edAddFaqBtn");
+    const edCopyFwBtn = document.getElementById("edCopyFwBtn");
+    const edSaveHtmlBtn = document.getElementById("edSaveHtmlBtn");
+    const edResetBtn = document.getElementById("edResetBtn");
+    const edStatusMsg = document.getElementById("edStatusMsg");
+
+    function flash(msg) {
+      edStatusMsg.textContent = msg;
+      setTimeout(() => { edStatusMsg.textContent = "Auto-saved locally"; }, 2600);
+    }
+
+    function renderEditor() {
+      edFaqAvatar.value = data.avatar;
+      edFaqName.value = data.name;
+      edFaqClearLabel.value = data.clearLabel;
+      edFaqStatus.value = data.status;
+      edFaqGreeting.value = data.greeting;
+      edFaqClearedMsg.value = data.clearedMsg;
+
+      edFaqList.innerHTML = "";
+      data.qaPairs.forEach((item, idx) => {
+        const box = document.createElement("div");
+        box.className = "ldp-faq-ed-box";
+
+        const top = document.createElement("div");
+        top.className = "ldp-faq-ed-row";
+        top.innerHTML = '<span class="ldp-faq-ed-lbl">Question #' + (idx + 1) + '</span>';
+
+        const controls = document.createElement("div");
+        controls.style.display = "flex";
+        controls.style.gap = "5px";
+
+        const previewBtn = document.createElement("button");
+        previewBtn.type = "button";
+        previewBtn.className = "ldp-faq-mini";
+        previewBtn.textContent = "👁 Preview";
+        previewBtn.addEventListener("click", () => {
+          const btnEl = promptsWrap.querySelectorAll(".ldp-prompt-btn")[idx];
+          triggerQuestion(idx, btnEl);
+          flash("Sent Question #" + (idx + 1) + " to preview");
+        });
+        controls.appendChild(previewBtn);
+
+        if (idx > 0) {
+          const up = document.createElement("button");
+          up.type = "button";
+          up.className = "ldp-faq-mini";
+          up.textContent = "↑";
+          up.addEventListener("click", () => {
+            const tmp = data.qaPairs[idx - 1];
+            data.qaPairs[idx - 1] = data.qaPairs[idx];
+            data.qaPairs[idx] = tmp;
+            saveLocal();
+            renderEditor();
+            renderFaq(false);
+          });
+          controls.appendChild(up);
+        }
+
+        if (idx < data.qaPairs.length - 1) {
+          const dn = document.createElement("button");
+          dn.type = "button";
+          dn.className = "ldp-faq-mini";
+          dn.textContent = "↓";
+          dn.addEventListener("click", () => {
+            const tmp = data.qaPairs[idx + 1];
+            data.qaPairs[idx + 1] = data.qaPairs[idx];
+            data.qaPairs[idx] = tmp;
+            saveLocal();
+            renderEditor();
+            renderFaq(false);
+          });
+          controls.appendChild(dn);
+        }
+
+        if (data.qaPairs.length > 1) {
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "ldp-faq-mini danger";
+          del.textContent = "✕ Delete";
+          del.addEventListener("click", () => {
+            data.qaPairs.splice(idx, 1);
+            saveLocal();
+            renderEditor();
+            renderFaq(false);
+          });
+          controls.appendChild(del);
+        }
+        top.appendChild(controls);
+
+        const row1 = document.createElement("div");
+        row1.className = "ldp-faq-ed-grid2";
+
+        const pillWrap = document.createElement("div");
+        pillWrap.innerHTML = '<span class="ldp-faq-ed-lbl">Button Pill Text:</span>';
+        const pillInp = document.createElement("input");
+        pillInp.type = "text";
+        pillInp.className = "ldp-faq-ed-inp";
+        pillInp.value = item.pill;
+        pillInp.placeholder = "Short button text (e.g. 💸 How does payment work?)";
+        pillInp.addEventListener("input", () => {
+          item.pill = pillInp.value;
+          saveLocal();
+          renderFaq(false);
+        });
+        pillWrap.appendChild(pillInp);
+
+        const qWrap = document.createElement("div");
+        qWrap.innerHTML = '<span class="ldp-faq-ed-lbl">Sent Visitor Message Bubble:</span>';
+        const qInp = document.createElement("input");
+        qInp.type = "text";
+        qInp.className = "ldp-faq-ed-inp";
+        qInp.value = item.q;
+        qInp.placeholder = "Full question bubble sent in chat";
+        qInp.addEventListener("input", () => {
+          item.q = qInp.value;
+          saveLocal();
+        });
+        qWrap.appendChild(qInp);
+
+        row1.append(pillWrap, qWrap);
+
+        const ansLbl = document.createElement("span");
+        ansLbl.className = "ldp-faq-ed-lbl";
+        ansLbl.textContent = "Studio Reply Bubble:";
+
+        const ansTxt = document.createElement("textarea");
+        ansTxt.className = "ldp-faq-ed-txt";
+        ansTxt.value = item.a;
+        ansTxt.placeholder = "Your studio reply (use <strong>text</strong> for bold highlights)";
+        ansTxt.addEventListener("input", () => {
+          item.a = ansTxt.value;
+          saveLocal();
+        });
+
+        box.append(top, row1, ansLbl, ansTxt);
+        edFaqList.appendChild(box);
+      });
+    }
+
+    gearBtn.addEventListener("click", () => {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      renderEditor();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      renderFaq(false);
+    });
+
+    [edFaqAvatar, edFaqName, edFaqClearLabel, edFaqStatus, edFaqGreeting, edFaqClearedMsg].forEach(el => {
+      el.addEventListener("input", () => {
+        data.avatar = edFaqAvatar.value;
+        data.name = edFaqName.value;
+        data.clearLabel = edFaqClearLabel.value;
+        data.status = edFaqStatus.value;
+        data.greeting = edFaqGreeting.value;
+        data.clearedMsg = edFaqClearedMsg.value;
+        saveLocal();
+        renderFaq(false);
+      });
+    });
+
+    edAddFaqBtn.addEventListener("click", () => {
+      data.qaPairs.push({
+        pill: "⏱️ Typical turnaround time?",
+        q: "⏱️ How long does a commission usually take?",
+        a: "Most emote packs and badges wrap up within <strong>1–2 weeks</strong> depending on queue size and revision speed. Have a hard stream launch date? Mention it in the form below!"
+      });
+      saveLocal();
+      renderEditor();
+      renderFaq(false);
+      flash("New FAQ question added!");
+    });
+
+    // Export clean, gear-free Fourthwall snippet
+    edCopyFwBtn.addEventListener("click", async () => {
+      const wrapClone = wrapper.cloneNode(true);
+      wrapClone.removeAttribute("id");
+      const gearClone = wrapClone.querySelector("#ldpFaqGear");
+      if (gearClone) gearClone.remove();
+
+      const feedClone = wrapClone.querySelector("#ldpFaqFeed");
+      if (feedClone) {
+        feedClone.innerHTML = '\n    <div class="ldp-msg studio">\n      <div class="ldp-bubble">' + data.greeting + '</div>\n    </div>\n  ';
+      }
+
+      const promptsClone = wrapClone.querySelector("#ldpFaqPrompts");
+      if (promptsClone) {
+        promptsClone.removeAttribute("id");
+        promptsClone.querySelectorAll(".ldp-prompt-btn").forEach(b => b.classList.remove("asked"));
+      }
+
+      ["#ldpFaqAvatar", "#ldpFaqName", "#ldpFaqStatus"].forEach(sel => {
+        const el = wrapClone.querySelector(sel);
+        if (el) el.removeAttribute("id");
+      });
+
+      const baseCss = document.getElementById("ldpFaqBaseStyle").cloneNode(true);
+      baseCss.removeAttribute("id");
+
+      const runtimeCfg = JSON.stringify({
+        qaPairs: data.qaPairs.map(item => ({ q: item.q || item.pill, a: item.a })),
+        clearedMsg: data.clearedMsg || "Chat cleared! 👋 Tap any question below whenever you're ready."
+      }).replace(/<\//g, "<\\/");
+
+      const openTag = "<scr" + "ipt>";
+      const closeTag = "</scr" + "ipt>";
+
+      const cleanScript = openTag + "\n" +
+"(function() {\n" +
+"  const cfg = " + runtimeCfg + ";\n" +
+"  const qaPairs = cfg.qaPairs;\n" +
+"  const wrapper = document.querySelector('.ldp-chatfaq-wrapper');\n" +
+"  if (!wrapper || wrapper.dataset.init) return;\n" +
+"  wrapper.dataset.init = \"true\";\n\n" +
+"  const feed = wrapper.querySelector('#ldpFaqFeed');\n" +
+"  const resetBtn = wrapper.querySelector('#ldpFaqReset');\n" +
+"  const promptBtns = wrapper.querySelectorAll('.ldp-prompt-btn');\n" +
+"  let isTyping = false;\n\n" +
+"  function addBubble(sender, html) {\n" +
+"    const msg = document.createElement('div');\n" +
+"    msg.className = 'ldp-msg ' + sender;\n" +
+"    msg.innerHTML = '<div class=\"ldp-bubble\">' + html + '</div>';\n" +
+"    feed.appendChild(msg);\n" +
+"    feed.scrollTop = feed.scrollHeight;\n" +
+"    return msg;\n" +
+"  }\n\n" +
+"  promptBtns.forEach(btn => {\n" +
+"    btn.addEventListener('click', function() {\n" +
+"      if (isTyping) return;\n" +
+"      const item = qaPairs[Number(this.dataset.q)];\n" +
+"      if (!item) return;\n\n" +
+"      this.classList.add('asked');\n" +
+"      addBubble('visitor', item.q);\n\n" +
+"      isTyping = true;\n" +
+"      const typingBubble = addBubble('studio', '<div class=\"ldp-typing-dots\"><span></span><span></span><span></span></div>');\n\n" +
+"      setTimeout(() => {\n" +
+"        typingBubble.remove();\n" +
+"        addBubble('studio', item.a);\n" +
+"        isTyping = false;\n" +
+"      }, 380);\n" +
+"    });\n" +
+"  });\n\n" +
+"  resetBtn.addEventListener('click', function() {\n" +
+"    isTyping = false;\n" +
+"    promptBtns.forEach(b => b.classList.remove('asked'));\n" +
+"    feed.innerHTML = '<div class=\"ldp-msg studio\"><div class=\"ldp-bubble\">' + cfg.clearedMsg + '</div></div>';\n" +
+"  });\n" +
+"})();\n" +
+closeTag;
+
+      const fullSnippet = wrapClone.outerHTML + "\n\n" + baseCss.outerHTML + "\n\n" + cleanScript;
+      try {
+        await navigator.clipboard.writeText(fullSnippet);
+        flash("✅ Clean Fourthwall HTML copied!");
+      } catch (e) {
+        prompt("Copy your clean Fourthwall Custom HTML snippet:", fullSnippet);
+      }
+    });
+
+    // Download updated editable HTML file
+    edSaveHtmlBtn.addEventListener("click", () => {
+      const out = document.createElement("div");
+      const wrapClone = wrapper.cloneNode(true);
+      const feedClone = wrapClone.querySelector("#ldpFaqFeed");
+      if (feedClone) {
+        feedClone.innerHTML = '\n    <div class="ldp-msg studio">\n      <div class="ldp-bubble" id="ldpFaqInitialBubble">' + data.greeting + '</div>\n    </div>\n  ';
+      }
+      wrapClone.querySelectorAll(".ldp-prompt-btn").forEach(b => b.classList.remove("asked"));
+
+      const overlayClone = overlay.cloneNode(true);
+      overlayClone.classList.remove("open");
+      overlayClone.setAttribute("aria-hidden", "true");
+
+      const cfgClone = document.getElementById("ldpFaqDefaultConfig").cloneNode(true);
+      const safeJson = JSON.stringify(data, null, 2).replace(/<\//g, "<\\/");
+      cfgClone.textContent = "\n  " + safeJson.replace(/\n/g, "\n  ") + "\n";
+
+      out.append(
+        wrapClone,
+        document.createTextNode("\n\n"),
+        overlayClone,
+        document.createTextNode("\n\n"),
+        cfgClone,
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpFaqBaseStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpFaqEditorStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpFaqMainScript").cloneNode(true)
+      );
+
+      const blob = new Blob([out.innerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "faq-chat.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flash("✅ Saved updated faq-chat.html!");
+    });
+
+    edResetBtn.addEventListener("click", () => {
+      data = clone(defaultData);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderEditor();
+      renderFaq(true);
+      flash("↺ Reset to original base");
+    });
+
+    renderFaq(true);
+  })();
+</script>
