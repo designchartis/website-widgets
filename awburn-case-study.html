@@ -1,0 +1,1253 @@
+<div class="packaging-swapper-wrapper" id="ldpSwapperWrapper">
+  <button type="button" class="swapper-gear-btn" id="ldpSwapperGear" title="Customize Case Study & Tabs" aria-label="Customize packaging showcase">⚙️</button>
+
+  <!-- Section Header -->
+  <div class="swapper-header">
+    <span class="swapper-badge" id="ldpSwapperBadge">Case Study Showcase</span>
+    <h2 id="ldpSwapperHeading">Custom Packaging &amp; Product Label Design</h2>
+    <p class="swapper-intro" id="ldpSwapperIntro">
+      Designing labels for an indie brand isn't just about making something look pretty on a shelf—it's about capturing the cozy mood of every single scent. Here is a peek at how we brought three distinct drops to life for a real-world craft candle line, keeping the brand's heart consistent from autumn through the holidays.
+    </p>
+  </div>
+
+  <!-- Interactive Tab Buttons -->
+  <div class="swapper-tabs" id="ldpSwapperTabs"></div>
+
+  <!-- Main Showcase Container -->
+  <div class="swapper-card">
+    <!-- Click-to-Expand Image Container -->
+    <div class="swapper-image-box" id="expandableImgBox" title="Click to view full screen">
+      <img id="swapperMainImg" src="https://drive.google.com/thumbnail?id=1coCZzlOgYSS2R2pZlM1AQGrrq_u15ruC&sz=w1600" alt="Holiday Candle Tins" />
+      <div class="zoom-hint-badge">🔍 Tap to Expand</div>
+    </div>
+
+    <div class="swapper-info-box">
+      <h3 id="swapperTitle">Holiday &amp; Xmas Collection</h3>
+      <p id="swapperDesc" class="swapper-desc"></p>
+
+      <div class="swapper-deliverables">
+        <h4 id="ldpSwapperListHeading">Design Highlights:</h4>
+        <ul id="swapperList"></ul>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="swapper-actions">
+        <a href="#intake-form" class="swapper-cta-btn primary" id="ldpSwapperPrimaryCta">Request Packaging Commission</a>
+        <a href="https://awburn.ca/" target="_blank" rel="noopener noreferrer" class="swapper-cta-btn secondary" id="ldpSwapperSecondaryCta">
+          🕯️ Shop Awburn 🍁
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Full-Screen Lightbox Modal -->
+<div class="swapper-modal" id="swapperModal" aria-hidden="true">
+  <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close full screen view">✕</button>
+  <div class="modal-content">
+    <img id="modalImg" src="" alt="Expanded Packaging View" />
+    <p id="modalCaption" class="modal-caption"></p>
+  </div>
+</div>
+
+<!-- ================= VISUAL EDITOR MODAL ================= -->
+<div class="swapper-ed-overlay" id="ldpSwapperEdOverlay" aria-hidden="true">
+  <div class="swapper-ed-header">
+    <h3>⚙️ Edit Packaging Case Study</h3>
+    <button type="button" class="swapper-ed-close" id="ldpSwapperEdClose">Done ✓</button>
+  </div>
+
+  <div class="swapper-ed-body">
+    <!-- 1. Section Header & CTAs -->
+    <div class="swapper-ed-sec">
+      <span class="swapper-ed-lbl">1. Header &amp; Action Buttons</span>
+      <div class="swapper-ed-grid2">
+        <div>
+          <label class="swapper-ed-lbl" for="edSwapBadge">Eyebrow Badge:</label>
+          <input type="text" id="edSwapBadge" class="swapper-ed-inp" />
+        </div>
+        <div>
+          <label class="swapper-ed-lbl" for="edSwapHeading">Section Title:</label>
+          <input type="text" id="edSwapHeading" class="swapper-ed-inp" />
+        </div>
+      </div>
+      <div>
+        <label class="swapper-ed-lbl" for="edSwapIntro">Intro Paragraph:</label>
+        <textarea id="edSwapIntro" class="swapper-ed-txt"></textarea>
+      </div>
+      <div class="swapper-ed-grid2">
+        <div>
+          <label class="swapper-ed-lbl" for="edSwapPriText">Primary Button Label:</label>
+          <input type="text" id="edSwapPriText" class="swapper-ed-inp" />
+        </div>
+        <div>
+          <label class="swapper-ed-lbl" for="edSwapPriUrl">Primary Button Link:</label>
+          <input type="text" id="edSwapPriUrl" class="swapper-ed-inp" />
+        </div>
+      </div>
+      <div class="swapper-ed-grid2">
+        <div>
+          <label class="swapper-ed-lbl" for="edSwapSecText">Secondary Button Label:</label>
+          <input type="text" id="edSwapSecText" class="swapper-ed-inp" />
+        </div>
+        <div>
+          <label class="swapper-ed-lbl" for="edSwapSecUrl">Secondary Button Link:</label>
+          <input type="text" id="edSwapSecUrl" class="swapper-ed-inp" />
+        </div>
+      </div>
+      <label class="swapper-ed-chk">
+        <input type="checkbox" id="edSwapSecNewTab" />
+        Open secondary button in new browser tab
+      </label>
+    </div>
+
+    <!-- 2. Collection Tabs -->
+    <div class="swapper-ed-sec">
+      <div class="swapper-ed-row">
+        <span class="swapper-ed-lbl">2. Collection Tabs &amp; Showcase Cards</span>
+        <button type="button" class="swapper-mini sage" id="edAddTabBtn">+ Add Collection Tab</button>
+      </div>
+      <div id="edTabsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <div class="swapper-ed-footer">
+    <div class="swapper-ed-row" style="gap:6px;">
+      <button type="button" class="swapper-mini coral" id="edCopyFwBtn">📋 Copy Clean Fourthwall Code</button>
+      <button type="button" class="swapper-mini sage" id="edSaveHtmlBtn">💾 Save Editable HTML</button>
+      <button type="button" class="swapper-mini" id="edResetBtn">↺ Reset Default</button>
+    </div>
+    <span class="swapper-ed-status" id="edStatusMsg">Auto-saved locally</span>
+  </div>
+</div>
+
+<script id="ldpSwapperDefaultConfig" type="application/json">
+  {
+    "badge": "Case Study Showcase",
+    "heading": "Custom Packaging & Product Label Design",
+    "intro": "Designing labels for an indie brand isn't just about making something look pretty on a shelf—it's about capturing the cozy mood of every single scent. Here is a peek at how we brought three distinct drops to life for a real-world craft candle line, keeping the brand's heart consistent from autumn through the holidays.",
+    "listHeading": "Design Highlights:",
+    "primaryCtaText": "Request Packaging Commission",
+    "primaryCtaUrl": "#intake-form",
+    "secondaryCtaText": "🕯️ Shop Awburn 🍁",
+    "secondaryCtaUrl": "https://awburn.ca/",
+    "secondaryCtaNewTab": true,
+    "collections": [
+      {
+        "id": "holiday",
+        "tabLabel": "🎄 Holiday Collection",
+        "title": "Holiday & Xmas Collection",
+        "img": "https://drive.google.com/thumbnail?id=1coCZzlOgYSS2R2pZlM1AQGrrq_u15ruC&sz=w1600",
+        "alt": "Holiday Candle Tins",
+        "desc": "Vibrant red tins paired with forest green side labels built for cozy winter drops. Featuring a hand-illustrated woodsy snowglobe scene for 'Yule + Pine' alongside realistic Christmas sugar cookies sprinkled in festive red, green, and white frosting—formatted for single tins, wax melts, and bundle drops.",
+        "bullets": [
+          "• Hand-drawn woodsy snowglobe cabin ('Yule + Pine') & realistic frosted sugar cookies ('Christmas Cookie')",
+          "• High-contrast red tin & forest green side label packaging suite",
+          "• Print-ready layouts adapted across candle tins, wax melt packaging, and bundle drops"
+        ]
+      },
+      {
+        "id": "fall",
+        "tabLabel": "🍂 Fall Seasonal",
+        "title": "Fall Seasonal Collection",
+        "img": "https://drive.google.com/thumbnail?id=1hCe0RcdNGR9EPDBM1bmB1pv0YleCT0zZ&sz=w1600",
+        "alt": "Fall Seasonal Candle Tins",
+        "desc": "A dual-vibe autumn drop balancing warm seasonal comfort with playful Halloween energy—pairing a golden-green leaf gradient for 'Fall Harvest' alongside a 'spoopy' pumpkin dripping with green and purple ooze.",
+        "bullets": [
+          "• Golden-green leaf gradient design for 'Fall Harvest' (Black tin / Red side label)",
+          "• Creepy-cute illustrated pumpkin with green & purple ooze for 'Pumpkin Spice' (Orange tin / Purple side label)",
+          "• Custom color-coded tin & brand label combinations tailored per scent profile"
+        ]
+      },
+      {
+        "id": "collab",
+        "tabLabel": "🤝 Collaborative Pieces",
+        "title": "Limited Edition Collaborative Pieces",
+        "img": "https://drive.google.com/thumbnail?id=1Mhw256dWnM310L1ui9aJdmUwVCg-UkrY&sz=w1600",
+        "alt": "Collaborative Candles",
+        "desc": "Custom label designs built around distinct creator personalities—featuring cool-toned psychedelic waves for a spiritual travel YouTuber's Palo Santo drop, and a graphic blackjack table felt for a Vegas creator's fruity 'Suite Escape' scent.",
+        "bullets": [
+          "• Palo Santo + Sandalwood: Cool-toned psychedelic wave pattern for a spiritual travel creator",
+          "• 'Suite Escape': Custom Vegas blackjack table layout designed for a travel/casino creator",
+          "• Sleek black tins with auburn side labels featuring custom batch-numbering architecture (__/50 & __/52)"
+        ]
+      }
+    ]
+  }
+</script>
+
+<style id="ldpSwapperBaseStyle">
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .packaging-swapper-wrapper {
+    position: relative;
+    max-width: 950px;
+    margin: 2rem auto;
+    padding: 24px;
+    background-color: #fff8f0; /* Warm Vanilla Canvas */
+    border: 2px solid #622822; /* Terracotta Border */
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(98, 40, 34, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #2d1714;
+    box-sizing: border-box;
+  }
+
+  .swapper-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .swapper-badge {
+    display: inline-block;
+    background-color: #bad37e; /* Sage Accent */
+    color: #622822;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .swapper-header h2 {
+    font-size: 1.75rem;
+    color: #622822;
+    margin: 0 0 10px 0;
+    font-weight: 800;
+  }
+
+  .swapper-intro {
+    font-size: 0.95rem;
+    color: #523531;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  /* Tab Buttons */
+  .swapper-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .swapper-tab {
+    background-color: #ffffff;
+    border: 2px solid #e2d7cd;
+    color: #622822;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .swapper-tab:hover {
+    border-color: #f77551;
+    transform: translateY(-2px);
+  }
+
+  .swapper-tab.active {
+    background-color: #622822;
+    border-color: #622822;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(98, 40, 34, 0.2);
+  }
+
+  /* Main Showcase Card */
+  .swapper-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #ebdcd0;
+  }
+
+  /* Expandable Image Box & Desktop Hover Zoom */
+  .swapper-image-box {
+    position: relative;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #fff8f0;
+    border: 1px solid #f0e2d8;
+    cursor: zoom-in;
+  }
+
+  .swapper-image-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.25s ease;
+  }
+
+  .swapper-image-box:hover img {
+    transform: scale(1.06); /* Desktop Zoom Effect */
+  }
+
+  .zoom-hint-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(24, 24, 27, 0.75);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+  }
+
+  .swapper-image-box:hover .zoom-hint-badge {
+    background-color: rgba(98, 40, 34, 0.9);
+  }
+
+  .swapper-info-box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .swapper-info-box h3 {
+    font-size: 1.4rem;
+    color: #622822;
+    margin: 0;
+  }
+
+  .swapper-desc {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #422926;
+    margin: 0;
+  }
+
+  .swapper-deliverables h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #622822;
+    margin: 0 0 8px 0;
+  }
+
+  .swapper-deliverables ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.88rem;
+    color: #422926;
+    line-height: 1.6;
+  }
+
+  /* Dual Action Buttons */
+  .swapper-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .swapper-cta-btn {
+    flex: 1;
+    min-width: 170px;
+    display: inline-block;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+  }
+
+  .swapper-cta-btn.primary {
+    background-color: #f77551;
+    color: #ffffff;
+    border: 2px solid #f77551;
+  }
+
+  .swapper-cta-btn.primary:hover {
+    background-color: #e05e3a;
+    border-color: #e05e3a;
+    transform: translateY(-2px);
+  }
+
+  .swapper-cta-btn.secondary {
+    background-color: transparent;
+    border: 2px solid #A7272A;
+    color: #A7272A;
+  }
+
+  .swapper-cta-btn.secondary:hover {
+    background-color: #A7272A;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  /* Full-Screen Lightbox Modal CSS */
+  .swapper-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 15, 17, 0.88);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .swapper-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-content {
+    max-width: 90vw;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .modal-content img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .modal-caption {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #fff8f0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 14px;
+    text-align: center;
+  }
+
+  .modal-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 1.4rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .modal-close-btn:hover {
+    background: #f77551;
+    border-color: #f77551;
+    transform: scale(1.1);
+  }
+
+  /* Responsive Stacking */
+  @media (max-width: 768px) {
+    .swapper-card {
+      grid-template-columns: 1fr;
+    }
+
+    .swapper-header h2 {
+      font-size: 1.4rem;
+    }
+
+    .swapper-tab {
+      width: 100%;
+      text-align: center;
+    }
+
+    .swapper-actions {
+      flex-direction: column;
+    }
+
+    .swapper-cta-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<style id="ldpSwapperEditorStyle">
+  .swapper-gear-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    appearance: none;
+    background: #fffaf4;
+    border: 1.5px solid #622822;
+    border-radius: 999px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 5;
+  }
+
+  .swapper-gear-btn:hover {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  .swapper-ed-overlay {
+    position: fixed;
+    inset: 14px;
+    z-index: 100000;
+    background-color: #fff8f0;
+    border: 2px solid #622822;
+    border-radius: 16px;
+    box-shadow: 0 18px 44px rgba(45, 23, 20, 0.35);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #2d1714;
+  }
+
+  .swapper-ed-overlay.open {
+    display: flex;
+  }
+
+  .swapper-ed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #622822;
+    color: #fff8f0;
+    flex-shrink: 0;
+  }
+
+  .swapper-ed-header h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .swapper-ed-close {
+    appearance: none;
+    background: #f77551;
+    color: #ffffff;
+    border: 1.5px solid #fff8f0;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .swapper-ed-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .swapper-ed-sec {
+    background: #ffffff;
+    border: 1.5px solid #e2d1c1;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .swapper-ed-box {
+    border: 1.5px dashed #d9c4b1;
+    background: #fffcf8;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .swapper-ed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .swapper-ed-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .swapper-ed-img-row {
+    display: grid;
+    grid-template-columns: 54px 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .swapper-ed-thumb {
+    width: 54px;
+    height: 42px;
+    border-radius: 6px;
+    border: 1px solid #d9c4b1;
+    background: #fff8f0;
+    object-fit: cover;
+  }
+
+  .swapper-ed-lbl {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #622822;
+    margin-bottom: 3px;
+  }
+
+  .swapper-ed-inp,
+  .swapper-ed-txt {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1.5px solid #d9c4b1;
+    background-color: #fffaf4;
+    color: #2d1714;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-sizing: border-box;
+  }
+
+  .swapper-ed-txt {
+    resize: vertical;
+    min-height: 54px;
+  }
+
+  .swapper-ed-chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #422926;
+    cursor: pointer;
+  }
+
+  .swapper-mini {
+    appearance: none;
+    border: 1.5px solid #622822;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    background-color: #ffffff;
+    color: #622822;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .swapper-mini.sage { background-color: #bad37e; }
+  .swapper-mini.coral { background-color: #f77551; color: #ffffff; }
+  .swapper-mini.danger { background-color: #ffe8e0; color: #9e2a1c; border-color: #9e2a1c; }
+
+  .swapper-ed-footer {
+    padding: 10px 14px;
+    background-color: #fff3eb;
+    border-top: 1.5px solid #e2d1c1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .swapper-ed-status {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #3d5214;
+  }
+
+  @media (max-width: 680px) {
+    .swapper-ed-grid2,
+    .swapper-ed-img-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script id="ldpSwapperMainScript">
+  (function() {
+    const STORAGE_KEY = "ldp_awburn_swapper_v1";
+    const defaultData = JSON.parse(document.getElementById("ldpSwapperDefaultConfig").textContent);
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+
+    let data = clone(defaultData);
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.collections) && parsed.collections.length) data = parsed;
+      }
+    } catch (e) {}
+
+    const saveLocal = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    };
+
+    const wrapper = document.getElementById("ldpSwapperWrapper");
+    const badgeEl = document.getElementById("ldpSwapperBadge");
+    const headingEl = document.getElementById("ldpSwapperHeading");
+    const introEl = document.getElementById("ldpSwapperIntro");
+    const tabsEl = document.getElementById("ldpSwapperTabs");
+    const mainImg = document.getElementById("swapperMainImg");
+    const titleEl = document.getElementById("swapperTitle");
+    const descEl = document.getElementById("swapperDesc");
+    const listEl = document.getElementById("swapperList");
+    const priCtaEl = document.getElementById("ldpSwapperPrimaryCta");
+    const secCtaEl = document.getElementById("ldpSwapperSecondaryCta");
+
+    const imgBox = document.getElementById("expandableImgBox");
+    const modal = document.getElementById("swapperModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalCaption = document.getElementById("modalCaption");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+    let activeIdx = 0;
+
+    function applyCollection(idx, animate) {
+      if (!data.collections.length) return;
+      if (idx >= data.collections.length) idx = 0;
+      activeIdx = idx;
+      const item = data.collections[idx];
+
+      tabsEl.querySelectorAll(".swapper-tab").forEach((t, i) => {
+        t.classList.toggle("active", i === idx);
+      });
+
+      const swapContent = () => {
+        if (item.img) mainImg.src = item.img;
+        mainImg.alt = item.alt || item.title;
+        titleEl.textContent = item.title;
+        descEl.textContent = item.desc;
+        listEl.innerHTML = (item.bullets || []).map(b => `<li>${b}</li>`).join("");
+        mainImg.style.opacity = "1";
+      };
+
+      if (animate) {
+        mainImg.style.opacity = "0.3";
+        setTimeout(swapContent, 150);
+      } else {
+        swapContent();
+      }
+    }
+
+    function renderSwapper() {
+      badgeEl.textContent = data.badge;
+      headingEl.textContent = data.heading;
+      introEl.textContent = data.intro;
+      priCtaEl.textContent = data.primaryCtaText;
+      priCtaEl.href = data.primaryCtaUrl || "#intake-form";
+      secCtaEl.textContent = data.secondaryCtaText;
+      secCtaEl.href = data.secondaryCtaUrl || "#";
+
+      if (data.secondaryCtaNewTab) {
+        secCtaEl.target = "_blank";
+        secCtaEl.rel = "noopener noreferrer";
+      } else {
+        secCtaEl.removeAttribute("target");
+        secCtaEl.removeAttribute("rel");
+      }
+
+      tabsEl.innerHTML = "";
+      data.collections.forEach((col, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swapper-tab" + (idx === activeIdx ? " active" : "");
+        btn.dataset.collection = col.id || ("col-" + idx);
+        btn.textContent = col.tabLabel;
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          applyCollection(idx, true);
+        });
+        tabsEl.appendChild(btn);
+      });
+
+      applyCollection(activeIdx, false);
+    }
+
+    // Lightbox Modal
+    const openModal = function() {
+      if (!modal || !modalImg) return;
+      modalImg.src = mainImg.src;
+      modalImg.alt = mainImg.alt;
+      if (modalCaption) {
+        modalCaption.textContent = titleEl.textContent + " — Full High-Res Packaging View";
+      }
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+    };
+
+    const closeModal = function() {
+      if (!modal) return;
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+    };
+
+    if (imgBox) imgBox.addEventListener("click", openModal);
+    if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
+    if (modal) {
+      modal.addEventListener("click", function(e) {
+        if (e.target === modal || e.target.classList.contains("modal-content")) {
+          closeModal();
+        }
+      });
+    }
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape" && modal && modal.classList.contains("active")) {
+        closeModal();
+      }
+    });
+
+    /* ================= EDITOR LOGIC ================= */
+    const gearBtn = document.getElementById("ldpSwapperGear");
+    const overlay = document.getElementById("ldpSwapperEdOverlay");
+    const closeBtn = document.getElementById("ldpSwapperEdClose");
+
+    const edSwapBadge = document.getElementById("edSwapBadge");
+    const edSwapHeading = document.getElementById("edSwapHeading");
+    const edSwapIntro = document.getElementById("edSwapIntro");
+    const edSwapPriText = document.getElementById("edSwapPriText");
+    const edSwapPriUrl = document.getElementById("edSwapPriUrl");
+    const edSwapSecText = document.getElementById("edSwapSecText");
+    const edSwapSecUrl = document.getElementById("edSwapSecUrl");
+    const edSwapSecNewTab = document.getElementById("edSwapSecNewTab");
+    const edTabsList = document.getElementById("edTabsList");
+    const edAddTabBtn = document.getElementById("edAddTabBtn");
+    const edCopyFwBtn = document.getElementById("edCopyFwBtn");
+    const edSaveHtmlBtn = document.getElementById("edSaveHtmlBtn");
+    const edResetBtn = document.getElementById("edResetBtn");
+    const edStatusMsg = document.getElementById("edStatusMsg");
+
+    function flash(msg) {
+      edStatusMsg.textContent = msg;
+      setTimeout(() => { edStatusMsg.textContent = "Auto-saved locally"; }, 2600);
+    }
+
+    function renderEditor() {
+      edSwapBadge.value = data.badge;
+      edSwapHeading.value = data.heading;
+      edSwapIntro.value = data.intro;
+      edSwapPriText.value = data.primaryCtaText;
+      edSwapPriUrl.value = data.primaryCtaUrl;
+      edSwapSecText.value = data.secondaryCtaText;
+      edSwapSecUrl.value = data.secondaryCtaUrl;
+      edSwapSecNewTab.checked = !!data.secondaryCtaNewTab;
+
+      edTabsList.innerHTML = "";
+      data.collections.forEach((col, idx) => {
+        const box = document.createElement("div");
+        box.className = "swapper-ed-box";
+
+        const top = document.createElement("div");
+        top.className = "swapper-ed-row";
+        top.innerHTML = `<span class="swapper-ed-lbl">Tab #${idx + 1}</span>`;
+
+        const controls = document.createElement("div");
+        controls.style.display = "flex";
+        controls.style.gap = "5px";
+
+        const previewBtn = document.createElement("button");
+        previewBtn.type = "button";
+        previewBtn.className = "swapper-mini";
+        previewBtn.textContent = "👁 Preview";
+        previewBtn.addEventListener("click", () => {
+          activeIdx = idx;
+          renderSwapper();
+          flash("Previewing: " + col.tabLabel);
+        });
+        controls.appendChild(previewBtn);
+
+        if (idx > 0) {
+          const up = document.createElement("button");
+          up.type = "button";
+          up.className = "swapper-mini";
+          up.textContent = "↑";
+          up.addEventListener("click", () => {
+            const tmp = data.collections[idx - 1];
+            data.collections[idx - 1] = data.collections[idx];
+            data.collections[idx] = tmp;
+            activeIdx = idx - 1;
+            saveLocal();
+            renderEditor();
+            renderSwapper();
+          });
+          controls.appendChild(up);
+        }
+
+        if (idx < data.collections.length - 1) {
+          const dn = document.createElement("button");
+          dn.type = "button";
+          dn.className = "swapper-mini";
+          dn.textContent = "↓";
+          dn.addEventListener("click", () => {
+            const tmp = data.collections[idx + 1];
+            data.collections[idx + 1] = data.collections[idx];
+            data.collections[idx] = tmp;
+            activeIdx = idx + 1;
+            saveLocal();
+            renderEditor();
+            renderSwapper();
+          });
+          controls.appendChild(dn);
+        }
+
+        if (data.collections.length > 1) {
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "swapper-mini danger";
+          del.textContent = "✕ Delete";
+          del.addEventListener("click", () => {
+            data.collections.splice(idx, 1);
+            if (activeIdx >= data.collections.length) activeIdx = 0;
+            saveLocal();
+            renderEditor();
+            renderSwapper();
+          });
+          controls.appendChild(del);
+        }
+        top.appendChild(controls);
+
+        const row1 = document.createElement("div");
+        row1.className = "swapper-ed-grid2";
+
+        const tabInp = document.createElement("input");
+        tabInp.type = "text";
+        tabInp.className = "swapper-ed-inp";
+        tabInp.value = col.tabLabel;
+        tabInp.placeholder = "Tab Pill Label (e.g. 🎄 Holiday Collection)";
+        tabInp.addEventListener("input", () => {
+          col.tabLabel = tabInp.value;
+          saveLocal();
+          renderSwapper();
+        });
+
+        const titleInp = document.createElement("input");
+        titleInp.type = "text";
+        titleInp.className = "swapper-ed-inp";
+        titleInp.value = col.title;
+        titleInp.placeholder = "Card Heading";
+        titleInp.addEventListener("input", () => {
+          col.title = titleInp.value;
+          saveLocal();
+          renderSwapper();
+        });
+        row1.append(tabInp, titleInp);
+
+        const imgRow = document.createElement("div");
+        imgRow.className = "swapper-ed-img-row";
+
+        const thumb = document.createElement("img");
+        thumb.className = "swapper-ed-thumb";
+        thumb.src = col.img;
+        thumb.alt = col.alt || col.title;
+
+        const imgInp = document.createElement("input");
+        imgInp.type = "url";
+        imgInp.className = "swapper-ed-inp";
+        imgInp.value = col.img;
+        imgInp.placeholder = "Image URL (Google Drive thumbnail or PNG/JPG)";
+        imgInp.addEventListener("input", () => {
+          col.img = imgInp.value;
+          thumb.src = imgInp.value;
+          saveLocal();
+          renderSwapper();
+        });
+
+        const altInp = document.createElement("input");
+        altInp.type = "text";
+        altInp.className = "swapper-ed-inp";
+        altInp.value = col.alt || "";
+        altInp.placeholder = "Image Alt Description";
+        altInp.addEventListener("input", () => {
+          col.alt = altInp.value;
+          saveLocal();
+          renderSwapper();
+        });
+        imgRow.append(thumb, imgInp, altInp);
+
+        const descTxt = document.createElement("textarea");
+        descTxt.className = "swapper-ed-txt";
+        descTxt.value = col.desc;
+        descTxt.placeholder = "Collection Description";
+        descTxt.addEventListener("input", () => {
+          col.desc = descTxt.value;
+          saveLocal();
+          renderSwapper();
+        });
+
+        const bulletsLbl = document.createElement("span");
+        bulletsLbl.className = "swapper-ed-lbl";
+        bulletsLbl.textContent = "Design Highlights (One bullet per line):";
+
+        const bulletsTxt = document.createElement("textarea");
+        bulletsTxt.className = "swapper-ed-txt";
+        bulletsTxt.value = (col.bullets || []).join("\n");
+        bulletsTxt.addEventListener("input", () => {
+          col.bullets = bulletsTxt.value
+            .split("\n")
+            .map(l => l.trim())
+            .filter(Boolean);
+          saveLocal();
+          renderSwapper();
+        });
+
+        box.append(top, row1, imgRow, descTxt, bulletsLbl, bulletsTxt);
+        edTabsList.appendChild(box);
+      });
+    }
+
+    gearBtn.addEventListener("click", () => {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      renderEditor();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      renderSwapper();
+    });
+
+    [edSwapBadge, edSwapHeading, edSwapIntro, edSwapPriText, edSwapPriUrl, edSwapSecText, edSwapSecUrl].forEach(el => {
+      el.addEventListener("input", () => {
+        data.badge = edSwapBadge.value;
+        data.heading = edSwapHeading.value;
+        data.intro = edSwapIntro.value;
+        data.primaryCtaText = edSwapPriText.value;
+        data.primaryCtaUrl = edSwapPriUrl.value;
+        data.secondaryCtaText = edSwapSecText.value;
+        data.secondaryCtaUrl = edSwapSecUrl.value;
+        saveLocal();
+        renderSwapper();
+      });
+    });
+
+    edSwapSecNewTab.addEventListener("change", () => {
+      data.secondaryCtaNewTab = edSwapSecNewTab.checked;
+      saveLocal();
+      renderSwapper();
+    });
+
+    edAddTabBtn.addEventListener("click", () => {
+      data.collections.push({
+        id: "col-" + Date.now().toString(36),
+        tabLabel: "✨ New Drop",
+        title: "New Packaging Drop",
+        img: "https://drive.google.com/thumbnail?id=1coCZzlOgYSS2R2pZlM1AQGrrq_u15ruC&sz=w1600",
+        alt: "Custom Packaging View",
+        desc: "Describe the packaging mood, label finishes, and illustration highlights for this drop.",
+        bullets: [
+          "• Custom hand-illustrated front label artwork",
+          "• Coordinated container & side label color palette"
+        ]
+      });
+      activeIdx = data.collections.length - 1;
+      saveLocal();
+      renderEditor();
+      renderSwapper();
+      flash("New collection tab added!");
+    });
+
+    // Export clean, gear-free Fourthwall snippet
+    edCopyFwBtn.addEventListener("click", async () => {
+      const wrapClone = wrapper.cloneNode(true);
+      wrapClone.removeAttribute("id");
+      const gearClone = wrapClone.querySelector("#ldpSwapperGear");
+      if (gearClone) gearClone.remove();
+
+      const modalClone = modal.cloneNode(true);
+      modalClone.classList.remove("active");
+      modalClone.setAttribute("aria-hidden", "true");
+
+      const baseCss = document.getElementById("ldpSwapperBaseStyle").outerHTML;
+      const cleanCollectionsJson = JSON.stringify(data.collections).replace(/<\//g, "<\\/");
+
+      const cleanScript = `<script>
+(function() {
+  const collectionsList = ${cleanCollectionsJson};
+  const initSwapper = function() {
+    const wrapper = document.querySelector('.packaging-swapper-wrapper');
+    if (!wrapper || wrapper.dataset.swapperInitialized) return;
+    wrapper.dataset.swapperInitialized = "true";
+
+    const mainImg = wrapper.querySelector('#swapperMainImg');
+    const titleEl = wrapper.querySelector('#swapperTitle');
+    const descEl = wrapper.querySelector('#swapperDesc');
+    const listEl = wrapper.querySelector('#swapperList');
+    const tabs = wrapper.querySelectorAll('.swapper-tab');
+
+    const imgBox = wrapper.querySelector('#expandableImgBox');
+    const modal = document.getElementById('swapperModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCaption = document.getElementById('modalCaption');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', function(e) {
+        e.preventDefault();
+        const item = collectionsList[idx];
+        if (!item) return;
+
+        tabs.forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        mainImg.style.opacity = '0.3';
+
+        setTimeout(() => {
+          if (item.img) mainImg.src = item.img;
+          mainImg.alt = item.alt || item.title;
+          titleEl.textContent = item.title;
+          descEl.textContent = item.desc;
+          listEl.innerHTML = (item.bullets || []).map(b => '<li>' + b + '</li>').join('');
+          mainImg.style.opacity = '1';
+        }, 150);
+      });
+    });
+
+    const openModal = function() {
+      if (!modal || !modalImg) return;
+      modalImg.src = mainImg.src;
+      modalImg.alt = mainImg.alt;
+      if (modalCaption) {
+        modalCaption.textContent = titleEl.textContent + " — Full High-Res Packaging View";
+      }
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+    };
+
+    const closeModal = function() {
+      if (!modal) return;
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+    };
+
+    if (imgBox) imgBox.addEventListener('click', openModal);
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+    if (modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal || e.target.classList.contains('modal-content')) closeModal();
+      });
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal && modal.classList.contains('active')) closeModal();
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSwapper);
+  } else {
+    initSwapper();
+  }
+})();
+<\/script>`;
+
+      const fullSnippet = `${wrapClone.outerHTML}\n\n${modalClone.outerHTML}\n\n${baseCss}\n\n${cleanScript}`;
+      try {
+        await navigator.clipboard.writeText(fullSnippet);
+        flash("✅ Clean Fourthwall HTML copied!");
+      } catch (e) {
+        prompt("Copy your clean Fourthwall Custom HTML snippet:", fullSnippet);
+      }
+    });
+
+    // Download updated editable HTML file
+    edSaveHtmlBtn.addEventListener("click", () => {
+      const out = document.createElement("div");
+      const wrapClone = wrapper.cloneNode(true);
+      const modalClone = modal.cloneNode(true);
+      modalClone.classList.remove("active");
+      modalClone.setAttribute("aria-hidden", "true");
+      const overlayClone = overlay.cloneNode(true);
+      overlayClone.classList.remove("open");
+      overlayClone.setAttribute("aria-hidden", "true");
+      const cfgClone = document.getElementById("ldpSwapperDefaultConfig").cloneNode(true);
+      const safeJson = JSON.stringify(data, null, 2).replace(/<\//g, "<\\/");
+      cfgClone.textContent = "\n  " + safeJson.replace(/\n/g, "\n  ") + "\n";
+
+      out.append(
+        wrapClone,
+        document.createTextNode("\n\n"),
+        modalClone,
+        document.createTextNode("\n\n"),
+        overlayClone,
+        document.createTextNode("\n\n"),
+        cfgClone,
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpSwapperBaseStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpSwapperEditorStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpSwapperMainScript").cloneNode(true)
+      );
+
+      const blob = new Blob([out.innerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "awburn-case-study.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flash("✅ Saved updated awburn-case-study.html!");
+    });
+
+    edResetBtn.addEventListener("click", () => {
+      data = clone(defaultData);
+      activeIdx = 0;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderEditor();
+      renderSwapper();
+      flash("↺ Reset to original base");
+    });
+
+    renderSwapper();
+  })();
+</script>
