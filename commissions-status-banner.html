@@ -1,0 +1,649 @@
+<div class="comm-banner-wrap is-open" id="ldpCommBannerWrap">
+  <button type="button" class="comm-banner-gear" id="ldpCommGear" title="Switch Open/Closed or Edit Banner" aria-label="Edit commission status banner">⚙️</button>
+
+  <div class="comm-status-pill" id="ldpCommPill">
+    <span class="comm-status-dot" id="ldpCommDot"></span>
+    <span id="ldpCommPillText">COMMISSIONS: OPEN</span>
+  </div>
+
+  <div class="comm-status-details" id="ldpCommDetails">
+    <strong>Current Turnaround:</strong> 1–4 weeks depending on scope • Booking custom stream assets, packaging &amp; illustration
+  </div>
+
+  <a href="#intake-form" class="comm-status-cta" id="ldpCommCta">Request Commission</a>
+</div>
+
+<!-- ================= VISUAL EDITOR MODAL ================= -->
+<div class="comm-ed-overlay" id="ldpCommEdOverlay" aria-hidden="true">
+  <div class="comm-ed-header">
+    <h3>⚙️ Commission Status Banner</h3>
+    <button type="button" class="comm-ed-close" id="ldpCommEdClose">Done ✓</button>
+  </div>
+
+  <div class="comm-ed-body">
+    <!-- 1. Instant Status Switcher -->
+    <div class="comm-ed-sec">
+      <span class="comm-ed-lbl">1. Active Status Mode (Click to Switch!)</span>
+      <div class="comm-mode-switch">
+        <button type="button" class="comm-mode-btn open-opt active" id="modeOpenBtn">🟢 COMMISSIONS: OPEN</button>
+        <button type="button" class="comm-mode-btn closed-opt" id="modeClosedBtn">🔴 COMMISSIONS: CLOSED (Waitlist)</button>
+      </div>
+    </div>
+
+    <!-- 2. Open State Copy -->
+    <div class="comm-ed-sec" id="secOpenFields">
+      <span class="comm-ed-lbl">2. "OPEN" Mode Settings</span>
+      <div class="comm-ed-grid2">
+        <div>
+          <label class="comm-ed-lbl" for="edOpenPill">Badge Text:</label>
+          <input type="text" id="edOpenPill" class="comm-ed-inp" />
+        </div>
+        <div>
+          <label class="comm-ed-lbl" for="edOpenCtaText">Button Text:</label>
+          <input type="text" id="edOpenCtaText" class="comm-ed-inp" />
+        </div>
+      </div>
+      <div>
+        <label class="comm-ed-lbl" for="edOpenDetails">Details Copy (supports &lt;strong&gt;):</label>
+        <textarea id="edOpenDetails" class="comm-ed-txt"></textarea>
+      </div>
+      <div>
+        <label class="comm-ed-lbl" for="edOpenCtaUrl">Button Link (default #intake-form):</label>
+        <input type="text" id="edOpenCtaUrl" class="comm-ed-inp" />
+      </div>
+    </div>
+
+    <!-- 3. Closed / Waitlist State Copy -->
+    <div class="comm-ed-sec" id="secClosedFields">
+      <span class="comm-ed-lbl">3. "CLOSED / WAITLIST" Mode Settings</span>
+      <div class="comm-ed-grid2">
+        <div>
+          <label class="comm-ed-lbl" for="edClosedPill">Badge Text:</label>
+          <input type="text" id="edClosedPill" class="comm-ed-inp" />
+        </div>
+        <div>
+          <label class="comm-ed-lbl" for="edClosedCtaText">Button Text:</label>
+          <input type="text" id="edClosedCtaText" class="comm-ed-inp" />
+        </div>
+      </div>
+      <div>
+        <label class="comm-ed-lbl" for="edClosedDetails">Waitlist Copy (supports &lt;strong&gt;):</label>
+        <textarea id="edClosedDetails" class="comm-ed-txt"></textarea>
+      </div>
+      <div>
+        <label class="comm-ed-lbl" for="edClosedCtaUrl">Button Link (default #intake-form):</label>
+        <input type="text" id="edClosedCtaUrl" class="comm-ed-inp" />
+      </div>
+    </div>
+  </div>
+
+  <div class="comm-ed-footer">
+    <div class="comm-ed-row" style="gap:6px;">
+      <button type="button" class="comm-mini coral" id="edCopyFwBtn">📋 Copy Clean Fourthwall Code</button>
+      <button type="button" class="comm-mini sage" id="edSaveHtmlBtn">💾 Save Editable HTML</button>
+      <button type="button" class="comm-mini" id="edResetBtn">↺ Reset Default</button>
+    </div>
+    <span class="comm-ed-status" id="edStatusMsg">Auto-saved locally</span>
+  </div>
+</div>
+
+<script id="ldpCommDefaultConfig" type="application/json">
+  {
+    "status": "open",
+    "open": {
+      "pill": "COMMISSIONS: OPEN",
+      "details": "<strong>Current Turnaround:</strong> 1–4 weeks depending on scope • Booking custom stream assets, packaging &amp; illustration",
+      "ctaText": "Request Commission",
+      "ctaUrl": "#intake-form"
+    },
+    "closed": {
+      "pill": "COMMISSIONS: CLOSED",
+      "details": "<strong>Waitlist:</strong> 2–4 weeks wait • You can still fill out the form for custom stream assets, packaging &amp; illustration to be waitlisted",
+      "ctaText": "Request Commission",
+      "ctaUrl": "#intake-form"
+    }
+  }
+</script>
+
+<style id="ldpCommBaseStyle">
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .comm-banner-wrap {
+    position: relative;
+    max-width: 950px;
+    margin: 1rem auto;
+    padding: 16px 22px;
+    background-color: #fff8f0;
+    border: 2px solid #622822;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(98, 40, 34, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+  }
+
+  .comm-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #622822;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .comm-banner-wrap.is-open .comm-status-pill {
+    background-color: #bad37e;
+    color: #622822;
+  }
+
+  .comm-banner-wrap.is-closed .comm-status-pill {
+    background-color: #f77551;
+    color: #ffffff;
+  }
+
+  .comm-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .comm-banner-wrap.is-open .comm-status-dot {
+    background-color: #1e6b34;
+    box-shadow: 0 0 0 3px rgba(30, 107, 52, 0.22);
+    animation: openDotPulse 1.8s ease-in-out infinite;
+  }
+
+  .comm-banner-wrap.is-closed .comm-status-dot {
+    background-color: #622822;
+    box-shadow: 0 0 0 3px rgba(98, 40, 34, 0.2);
+    animation: closedDotPulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes openDotPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.25; transform: scale(0.85); }
+  }
+
+  @keyframes closedDotPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.25; transform: scale(0.85); }
+  }
+
+  .comm-status-details {
+    font-size: 0.9rem;
+    color: #422926;
+    line-height: 1.45;
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .comm-status-details strong {
+    color: #622822;
+  }
+
+  .comm-status-cta {
+    display: inline-block;
+    text-align: center;
+    background-color: #f77551;
+    color: #ffffff;
+    border: 2px solid #f77551;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .comm-status-cta:hover {
+    background-color: #e05e3a;
+    border-color: #e05e3a;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 720px) {
+    .comm-banner-wrap {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 18px;
+    }
+
+    .comm-status-cta {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+</style>
+
+<style id="ldpCommEditorStyle">
+  .comm-banner-gear {
+    position: absolute;
+    top: -11px;
+    right: -11px;
+    appearance: none;
+    background: #fffaf4;
+    border: 1.5px solid #622822;
+    border-radius: 999px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(98, 40, 34, 0.16);
+    transition: transform 0.15s ease;
+    z-index: 5;
+  }
+
+  .comm-banner-gear:hover {
+    transform: scale(1.1);
+  }
+
+  .comm-ed-overlay {
+    position: fixed;
+    inset: 14px;
+    z-index: 99999;
+    background-color: #fff8f0;
+    border: 2px solid #622822;
+    border-radius: 16px;
+    box-shadow: 0 18px 44px rgba(45, 23, 20, 0.35);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #2d1714;
+  }
+
+  .comm-ed-overlay.open {
+    display: flex;
+  }
+
+  .comm-ed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #622822;
+    color: #fff8f0;
+    flex-shrink: 0;
+  }
+
+  .comm-ed-header h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .comm-ed-close {
+    appearance: none;
+    background: #f77551;
+    color: #ffffff;
+    border: 1.5px solid #fff8f0;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .comm-ed-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .comm-ed-sec {
+    background: #ffffff;
+    border: 1.5px solid #e2d1c1;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+  }
+
+  .comm-ed-sec.dimmed {
+    opacity: 0.62;
+  }
+
+  .comm-ed-sec.highlighted {
+    border-color: #622822;
+  }
+
+  .comm-mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .comm-mode-btn {
+    appearance: none;
+    border: 2px solid #622822;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    background-color: #fffaf4;
+    color: #622822;
+    box-shadow: 0 3px 0 #622822;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+  }
+
+  .comm-mode-btn.open-opt.active {
+    background-color: #bad37e;
+    color: #622822;
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #622822;
+  }
+
+  .comm-mode-btn.closed-opt.active {
+    background-color: #f77551;
+    color: #ffffff;
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #622822;
+  }
+
+  .comm-ed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .comm-ed-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .comm-ed-lbl {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #622822;
+    margin-bottom: 3px;
+  }
+
+  .comm-ed-inp,
+  .comm-ed-txt {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1.5px solid #d9c4b1;
+    background-color: #fffaf4;
+    color: #2d1714;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-sizing: border-box;
+  }
+
+  .comm-ed-txt {
+    resize: vertical;
+    min-height: 50px;
+  }
+
+  .comm-mini {
+    appearance: none;
+    border: 1.5px solid #622822;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    background-color: #ffffff;
+    color: #622822;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .comm-mini.sage { background-color: #bad37e; }
+  .comm-mini.coral { background-color: #f77551; color: #ffffff; }
+
+  .comm-ed-footer {
+    padding: 10px 14px;
+    background-color: #fff3eb;
+    border-top: 1.5px solid #e2d1c1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .comm-ed-status {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #3d5214;
+  }
+
+  @media (max-width: 640px) {
+    .comm-mode-switch,
+    .comm-ed-grid2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    const STORAGE_KEY = "ldp_comm_status_banner_v1";
+    const defaultData = JSON.parse(document.getElementById("ldpCommDefaultConfig").textContent);
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+
+    let data = clone(defaultData);
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.open && parsed.closed) data = parsed;
+      }
+    } catch (e) {}
+
+    const saveLocal = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    };
+
+    const wrap = document.getElementById("ldpCommBannerWrap");
+    const pillText = document.getElementById("ldpCommPillText");
+    const detailsEl = document.getElementById("ldpCommDetails");
+    const ctaEl = document.getElementById("ldpCommCta");
+
+    function renderBanner() {
+      const isOpen = data.status !== "closed";
+      const cfg = isOpen ? data.open : data.closed;
+
+      wrap.classList.toggle("is-open", isOpen);
+      wrap.classList.toggle("is-closed", !isOpen);
+      pillText.textContent = cfg.pill;
+      detailsEl.innerHTML = cfg.details;
+      ctaEl.textContent = cfg.ctaText;
+      ctaEl.href = cfg.ctaUrl || "#intake-form";
+    }
+
+    /* ================= EDITOR LOGIC ================= */
+    const gearBtn = document.getElementById("ldpCommGear");
+    const overlay = document.getElementById("ldpCommEdOverlay");
+    const closeBtn = document.getElementById("ldpCommEdClose");
+    const modeOpenBtn = document.getElementById("modeOpenBtn");
+    const modeClosedBtn = document.getElementById("modeClosedBtn");
+    const secOpenFields = document.getElementById("secOpenFields");
+    const secClosedFields = document.getElementById("secClosedFields");
+
+    const edOpenPill = document.getElementById("edOpenPill");
+    const edOpenDetails = document.getElementById("edOpenDetails");
+    const edOpenCtaText = document.getElementById("edOpenCtaText");
+    const edOpenCtaUrl = document.getElementById("edOpenCtaUrl");
+
+    const edClosedPill = document.getElementById("edClosedPill");
+    const edClosedDetails = document.getElementById("edClosedDetails");
+    const edClosedCtaText = document.getElementById("edClosedCtaText");
+    const edClosedCtaUrl = document.getElementById("edClosedCtaUrl");
+
+    const edCopyFwBtn = document.getElementById("edCopyFwBtn");
+    const edSaveHtmlBtn = document.getElementById("edSaveHtmlBtn");
+    const edResetBtn = document.getElementById("edResetBtn");
+    const edStatusMsg = document.getElementById("edStatusMsg");
+
+    function flash(msg) {
+      edStatusMsg.textContent = msg;
+      setTimeout(() => { edStatusMsg.textContent = "Auto-saved locally"; }, 2600);
+    }
+
+    function syncEditorState() {
+      const isOpen = data.status !== "closed";
+      modeOpenBtn.classList.toggle("active", isOpen);
+      modeClosedBtn.classList.toggle("active", !isOpen);
+
+      secOpenFields.classList.toggle("highlighted", isOpen);
+      secOpenFields.classList.toggle("dimmed", !isOpen);
+      secClosedFields.classList.toggle("highlighted", !isOpen);
+      secClosedFields.classList.toggle("dimmed", isOpen);
+    }
+
+    function renderEditor() {
+      edOpenPill.value = data.open.pill;
+      edOpenDetails.value = data.open.details;
+      edOpenCtaText.value = data.open.ctaText;
+      edOpenCtaUrl.value = data.open.ctaUrl;
+
+      edClosedPill.value = data.closed.pill;
+      edClosedDetails.value = data.closed.details;
+      edClosedCtaText.value = data.closed.ctaText;
+      edClosedCtaUrl.value = data.closed.ctaUrl;
+
+      syncEditorState();
+    }
+
+    gearBtn.addEventListener("click", () => {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      renderEditor();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      renderBanner();
+    });
+
+    modeOpenBtn.addEventListener("click", () => {
+      data.status = "open";
+      saveLocal();
+      syncEditorState();
+      renderBanner();
+      flash("Switched to OPEN mode");
+    });
+
+    modeClosedBtn.addEventListener("click", () => {
+      data.status = "closed";
+      saveLocal();
+      syncEditorState();
+      renderBanner();
+      flash("Switched to CLOSED (Waitlist) mode");
+    });
+
+    [edOpenPill, edOpenDetails, edOpenCtaText, edOpenCtaUrl,
+     edClosedPill, edClosedDetails, edClosedCtaText, edClosedCtaUrl].forEach(el => {
+      el.addEventListener("input", () => {
+        data.open.pill = edOpenPill.value;
+        data.open.details = edOpenDetails.value;
+        data.open.ctaText = edOpenCtaText.value;
+        data.open.ctaUrl = edOpenCtaUrl.value;
+
+        data.closed.pill = edClosedPill.value;
+        data.closed.details = edClosedDetails.value;
+        data.closed.ctaText = edClosedCtaText.value;
+        data.closed.ctaUrl = edClosedCtaUrl.value;
+
+        saveLocal();
+        renderBanner();
+      });
+    });
+
+    edCopyFwBtn.addEventListener("click", async () => {
+      const wrapClone = wrap.cloneNode(true);
+      const gearClone = wrapClone.querySelector("#ldpCommGear");
+      if (gearClone) gearClone.remove();
+
+      const baseCss = document.getElementById("ldpCommBaseStyle").outerHTML;
+      const fullSnippet = `${wrapClone.outerHTML}\n\n${baseCss}`;
+      try {
+        await navigator.clipboard.writeText(fullSnippet);
+        flash(`✅ Clean ${data.status.toUpperCase()} Fourthwall code copied!`);
+      } catch (e) {
+        prompt("Copy your clean Fourthwall Custom HTML snippet:", fullSnippet);
+      }
+    });
+
+    edSaveHtmlBtn.addEventListener("click", () => {
+      const out = document.createElement("div");
+      const wrapClone = wrap.cloneNode(true);
+      const overlayClone = overlay.cloneNode(true);
+      overlayClone.classList.remove("open");
+      overlayClone.setAttribute("aria-hidden", "true");
+      const cfgClone = document.getElementById("ldpCommDefaultConfig").cloneNode(true);
+      cfgClone.textContent = "\n  " + JSON.stringify(data, null, 2).replace(/\n/g, "\n  ") + "\n";
+
+      out.append(
+        wrapClone,
+        document.createTextNode("\n\n"),
+        overlayClone,
+        document.createTextNode("\n\n"),
+        cfgClone,
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpCommBaseStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpCommEditorStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.currentScript.cloneNode(true)
+      );
+
+      const blob = new Blob([out.innerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "commissions-status-banner.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flash("✅ Saved updated commissions-status-banner.html!");
+    });
+
+    edResetBtn.addEventListener("click", () => {
+      data = clone(defaultData);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderEditor();
+      renderBanner();
+      flash("↺ Reset to original base");
+    });
+
+    renderBanner();
+  })();
+</script>
