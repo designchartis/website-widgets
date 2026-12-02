@@ -1,0 +1,1067 @@
+<div class="ldp-quest-wrapper" id="ldpQuestWrapper" ontouchstart="">
+  <button type="button" class="ldp-quest-gear" id="ldpQuestGear" title="Customize Commission Steps" aria-label="Customize commission steps">⚙️</button>
+
+  <div class="ldp-quest-header">
+    <span class="ldp-quest-badge" id="ldpQuestBadge">Studio Workflow</span>
+    <h3 id="ldpQuestHeading">How Custom Commissions Work</h3>
+    <p class="ldp-quest-sub" id="ldpQuestSub">Tap through the 4 steps to see how we go from idea to finished files:</p>
+  </div>
+
+  <!-- Progress Track & Squishy Step Buttons -->
+  <div class="ldp-quest-nav" id="ldpQuestNav">
+    <div class="ldp-quest-track">
+      <div class="ldp-quest-fill" id="ldpQuestFill"></div>
+    </div>
+    <div class="ldp-quest-dots-wrap" id="ldpQuestDotsWrap"></div>
+  </div>
+
+  <!-- Interactive Stage Card -->
+  <div class="ldp-quest-stage" id="ldpQuestStage">
+    <div class="ldp-quest-top-row">
+      <span class="ldp-quest-emoji" id="ldpQuestEmoji">💌</span>
+      <span class="ldp-quest-counter" id="ldpQuestCounter">Step 1 of 4</span>
+    </div>
+    <h4 id="ldpQuestTitle">Submit Your Inquiry</h4>
+    <p id="ldpQuestDesc">
+      Fill out the project form below with your ideas, aesthetic vibe, and target timeline so we skip the endless back-and-forth emails.
+    </p>
+    <div class="ldp-quest-perk" id="ldpQuestPerk">✨ Zero pressure — just share your vision!</div>
+  </div>
+
+  <!-- Bottom Controls -->
+  <div class="ldp-quest-controls">
+    <button type="button" class="ldp-quest-btn secondary" id="ldpQuestPrev" disabled>← Back</button>
+    <button type="button" class="ldp-quest-btn primary" id="ldpQuestNext">Next Step →</button>
+  </div>
+</div>
+
+<!-- ================= VISUAL EDITOR MODAL ================= -->
+<div class="ldp-quest-ed-overlay" id="ldpQuestEdOverlay" aria-hidden="true">
+  <div class="ldp-quest-ed-header">
+    <h3>⚙️ Edit "How Commissions Work" Quest</h3>
+    <button type="button" class="ldp-quest-ed-close" id="ldpQuestEdClose">Done ✓</button>
+  </div>
+
+  <div class="ldp-quest-ed-body">
+    <!-- 1. Header & Navigation Labels -->
+    <div class="ldp-quest-ed-sec">
+      <span class="ldp-quest-ed-lbl">1. Header &amp; Button Labels</span>
+      <div class="ldp-quest-ed-grid2">
+        <div>
+          <label class="ldp-quest-ed-lbl" for="edQuestBadge">Eyebrow Badge:</label>
+          <input type="text" id="edQuestBadge" class="ldp-quest-ed-inp" />
+        </div>
+        <div>
+          <label class="ldp-quest-ed-lbl" for="edQuestHeading">Section Heading:</label>
+          <input type="text" id="edQuestHeading" class="ldp-quest-ed-inp" />
+        </div>
+      </div>
+      <div>
+        <label class="ldp-quest-ed-lbl" for="edQuestSub">Subtitle Line:</label>
+        <input type="text" id="edQuestSub" class="ldp-quest-ed-inp" />
+      </div>
+      <div class="ldp-quest-ed-grid2">
+        <div>
+          <label class="ldp-quest-ed-lbl" for="edQuestPrev">Back Button Label:</label>
+          <input type="text" id="edQuestPrev" class="ldp-quest-ed-inp" />
+        </div>
+        <div>
+          <label class="ldp-quest-ed-lbl" for="edQuestNext">Next Button Label:</label>
+          <input type="text" id="edQuestNext" class="ldp-quest-ed-inp" />
+        </div>
+      </div>
+      <div class="ldp-quest-ed-grid2">
+        <div>
+          <label class="ldp-quest-ed-lbl" for="edQuestDoneLabel">Final Step Button Label:</label>
+          <input type="text" id="edQuestDoneLabel" class="ldp-quest-ed-inp" />
+        </div>
+        <div>
+          <label class="ldp-quest-ed-lbl" for="edQuestTarget">Final Step Scroll Anchor / URL:</label>
+          <input type="text" id="edQuestTarget" class="ldp-quest-ed-inp" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Steps -->
+    <div class="ldp-quest-ed-sec">
+      <div class="ldp-quest-ed-row">
+        <span class="ldp-quest-ed-lbl">2. Commission Steps</span>
+        <button type="button" class="ldp-quest-mini sage" id="edAddStepBtn">+ Add Step</button>
+      </div>
+      <div id="edStepsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <div class="ldp-quest-ed-footer">
+    <div class="ldp-quest-ed-row" style="gap:6px;">
+      <button type="button" class="ldp-quest-mini coral" id="edCopyFwBtn">📋 Copy Clean Fourthwall Code</button>
+      <button type="button" class="ldp-quest-mini sage" id="edSaveHtmlBtn">💾 Save Editable HTML</button>
+      <button type="button" class="ldp-quest-mini" id="edResetBtn">↺ Reset Default</button>
+    </div>
+    <span class="ldp-quest-ed-status" id="edStatusMsg">Auto-saved locally</span>
+  </div>
+</div>
+
+<script id="ldpQuestDefaultConfig" type="application/json">
+  {
+    "badge": "Studio Workflow",
+    "heading": "How Custom Commissions Work",
+    "sub": "Tap through the 4 steps to see how we go from idea to finished files:",
+    "prevLabel": "← Back",
+    "nextLabel": "Next Step →",
+    "doneLabel": "✨ Jump to Form ↓",
+    "doneTarget": "#intake-form",
+    "steps": [
+      {
+        "emoji": "💌",
+        "title": "Submit Your Inquiry",
+        "desc": "Fill out the project form below with your ideas, aesthetic vibe, and target timeline so we skip the endless back-and-forth emails.",
+        "perk": "✨ Zero pressure — just share your vision!"
+      },
+      {
+        "emoji": "✏️",
+        "title": "Quote & Sketch Check-In",
+        "desc": "I’ll review your project details, confirm pricing and turnaround, and send rough concept sketches once your initial payment is in so we lock in the direction together.",
+        "perk": "🤝 Collaborative check-in before final rendering"
+      },
+      {
+        "emoji": "🎨",
+        "title": "Revisions & Polish",
+        "desc": "We refine linework, colors, and typography across three included rounds of revisions until every detail feels right.",
+        "perk": "🖌️ 3 rounds of tweaks included on every project"
+      },
+      {
+        "emoji": "📦",
+        "title": "Final Ready-to-Use Files",
+        "desc": "Once any remaining balance is wrapped up, I’ll send over your crisp, organized final files ready for immediate upload or printing.",
+        "perk": "🎉 100% human-made & ready to launch!"
+      }
+    ]
+  }
+</script>
+
+<style id="ldpQuestBaseStyle">
+  .ldp-quest-wrapper {
+    position: relative;
+    max-width: 950px;
+    margin: 1rem auto;
+    padding: 22px 20px 24px;
+    background-color: #fff8f0; /* Warm Vanilla Cream */
+    border: 2px solid #622822; /* Terracotta Border */
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(98, 40, 34, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #2d1714;
+    box-sizing: border-box;
+  }
+
+  .ldp-quest-header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .ldp-quest-badge {
+    display: inline-block;
+    background-color: #bad37e; /* Soft Sage */
+    color: #622822;
+    font-weight: 800;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .ldp-quest-header h3 {
+    font-size: 1.35rem;
+    color: #622822;
+    margin: 0 0 4px 0;
+    font-weight: 800;
+  }
+
+  .ldp-quest-sub {
+    font-size: 0.86rem;
+    color: #523531;
+    margin: 0;
+  }
+
+  /* Stepper Track + Numbered Nodes */
+  .ldp-quest-nav {
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto 20px auto;
+    padding: 4px 0;
+  }
+
+  .ldp-quest-dots-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .ldp-quest-track {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 6px;
+    background-color: #eadbc8;
+    border-radius: 999px;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .ldp-quest-fill {
+    height: 100%;
+    width: 0%;
+    background-color: #bad37e;
+    transition: width 0.25s ease;
+  }
+
+  .ldp-quest-dot {
+    position: relative;
+    z-index: 1;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 2px solid #622822;
+    background-color: #ffffff;
+    color: #622822;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #622822;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ldp-quest-dot.completed {
+    background-color: #bad37e;
+    color: #622822;
+  }
+
+  .ldp-quest-dot.active {
+    background-color: #f77551;
+    color: #ffffff;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #622822;
+  }
+
+  /* Stage Card */
+  .ldp-quest-stage {
+    max-width: 640px;
+    margin: 0 auto 18px auto;
+    background-color: #ffffff;
+    border: 2px solid #e6d5c3;
+    border-radius: 14px;
+    padding: 18px 20px;
+    min-height: 148px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    box-sizing: border-box;
+  }
+
+  .ldp-quest-stage.pop {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+
+  .ldp-quest-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .ldp-quest-emoji {
+    font-size: 1.65rem;
+    line-height: 1;
+  }
+
+  .ldp-quest-counter {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #4e58af;
+    background-color: #ebe9fe;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .ldp-quest-stage h4 {
+    margin: 0 0 6px 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #622822;
+  }
+
+  .ldp-quest-stage p {
+    margin: 0 0 12px 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #422926;
+  }
+
+  .ldp-quest-perk {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #622822;
+    background-color: #fff3eb;
+    border: 1px dashed #f77551;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  /* Bottom Squishy Buttons */
+  .ldp-quest-controls {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ldp-quest-btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    border: 2px solid #622822;
+    box-shadow: 0 4px 0 #622822;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ldp-quest-btn.secondary {
+    background-color: #ffffff;
+    color: #622822;
+  }
+
+  .ldp-quest-btn.secondary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: translateY(4px);
+  }
+
+  .ldp-quest-btn.primary {
+    background-color: #f77551;
+    color: #ffffff;
+    flex: 1;
+    max-width: 240px;
+  }
+
+  .ldp-quest-btn.primary.done-state {
+    background-color: #bad37e;
+    color: #622822;
+  }
+
+  .ldp-quest-btn:not(:disabled):active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #622822;
+  }
+</style>
+
+<style id="ldpQuestEditorStyle">
+  .ldp-quest-gear {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    appearance: none;
+    background: #fffaf4;
+    border: 1.5px solid #622822;
+    border-radius: 999px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 5;
+  }
+
+  .ldp-quest-gear:hover {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  .ldp-quest-ed-overlay {
+    position: fixed;
+    inset: 14px;
+    z-index: 100000;
+    background-color: #fff8f0;
+    border: 2px solid #622822;
+    border-radius: 16px;
+    box-shadow: 0 18px 44px rgba(45, 23, 20, 0.35);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #2d1714;
+  }
+
+  .ldp-quest-ed-overlay.open {
+    display: flex;
+  }
+
+  .ldp-quest-ed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #622822;
+    color: #fff8f0;
+    flex-shrink: 0;
+  }
+
+  .ldp-quest-ed-header h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .ldp-quest-ed-close {
+    appearance: none;
+    background: #f77551;
+    color: #ffffff;
+    border: 1.5px solid #fff8f0;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .ldp-quest-ed-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ldp-quest-ed-sec {
+    background: #ffffff;
+    border: 1.5px solid #e2d1c1;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ldp-quest-ed-box {
+    border: 1.5px dashed #d9c4b1;
+    background: #fffcf8;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .ldp-quest-ed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ldp-quest-ed-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .ldp-quest-ed-gridStep {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 8px;
+  }
+
+  .ldp-quest-ed-lbl {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #622822;
+    margin-bottom: 3px;
+  }
+
+  .ldp-quest-ed-inp,
+  .ldp-quest-ed-txt {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1.5px solid #d9c4b1;
+    background-color: #fffaf4;
+    color: #2d1714;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-sizing: border-box;
+  }
+
+  .ldp-quest-ed-txt {
+    resize: vertical;
+    min-height: 52px;
+  }
+
+  .ldp-quest-mini {
+    appearance: none;
+    border: 1.5px solid #622822;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    background-color: #ffffff;
+    color: #622822;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ldp-quest-mini.sage { background-color: #bad37e; }
+  .ldp-quest-mini.coral { background-color: #f77551; color: #ffffff; }
+  .ldp-quest-mini.danger { background-color: #ffe8e0; color: #9e2a1c; border-color: #9e2a1c; }
+
+  .ldp-quest-ed-footer {
+    padding: 10px 14px;
+    background-color: #fff3eb;
+    border-top: 1.5px solid #e2d1c1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .ldp-quest-ed-status {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #3d5214;
+  }
+
+  @media (max-width: 640px) {
+    .ldp-quest-ed-grid2,
+    .ldp-quest-ed-gridStep {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script id="ldpQuestMainScript">
+  (function() {
+    const STORAGE_KEY = "ldp_comm_quest_v1";
+    const defaultData = JSON.parse(document.getElementById("ldpQuestDefaultConfig").textContent);
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+
+    let data = clone(defaultData);
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.steps) && parsed.steps.length) data = parsed;
+      }
+    } catch (e) {}
+
+    const saveLocal = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    };
+
+    const wrapper = document.getElementById("ldpQuestWrapper");
+    const badgeEl = document.getElementById("ldpQuestBadge");
+    const headingEl = document.getElementById("ldpQuestHeading");
+    const subEl = document.getElementById("ldpQuestSub");
+    const dotsWrap = document.getElementById("ldpQuestDotsWrap");
+    const fill = document.getElementById("ldpQuestFill");
+    const stage = document.getElementById("ldpQuestStage");
+    const emojiEl = document.getElementById("ldpQuestEmoji");
+    const counterEl = document.getElementById("ldpQuestCounter");
+    const titleEl = document.getElementById("ldpQuestTitle");
+    const descEl = document.getElementById("ldpQuestDesc");
+    const perkEl = document.getElementById("ldpQuestPerk");
+    const prevBtn = document.getElementById("ldpQuestPrev");
+    const nextBtn = document.getElementById("ldpQuestNext");
+
+    let current = 0;
+
+    function rebuildDots() {
+      dotsWrap.innerHTML = "";
+      data.steps.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ldp-quest-dot";
+        btn.dataset.step = String(idx);
+        btn.setAttribute("aria-label", `Step ${idx + 1}`);
+        btn.textContent = String(idx + 1).padStart(2, "0");
+        btn.addEventListener("click", () => renderStep(idx, true));
+        dotsWrap.appendChild(btn);
+      });
+    }
+
+    function renderStep(idx, animate) {
+      if (!data.steps.length) return;
+      if (idx >= data.steps.length) idx = data.steps.length - 1;
+      if (idx < 0) idx = 0;
+      current = idx;
+
+      badgeEl.textContent = data.badge;
+      headingEl.textContent = data.heading;
+      subEl.textContent = data.sub;
+      prevBtn.textContent = data.prevLabel || "← Back";
+
+      const applyStage = () => {
+        const s = data.steps[current];
+        emojiEl.textContent = s.emoji;
+        counterEl.textContent = `Step ${current + 1} of ${data.steps.length}`;
+        titleEl.textContent = s.title;
+        descEl.textContent = s.desc;
+        perkEl.textContent = s.perk;
+        stage.classList.remove("pop");
+      };
+
+      if (animate) {
+        stage.classList.add("pop");
+        setTimeout(applyStage, 110);
+      } else {
+        applyStage();
+      }
+
+      const denom = Math.max(1, data.steps.length - 1);
+      fill.style.width = data.steps.length > 1 ? `${(current / denom) * 100}%` : "100%";
+
+      dotsWrap.querySelectorAll(".ldp-quest-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === current);
+        dot.classList.toggle("completed", i < current);
+      });
+
+      prevBtn.disabled = current === 0;
+
+      if (current === data.steps.length - 1) {
+        nextBtn.textContent = data.doneLabel || "✨ Jump to Form ↓";
+        nextBtn.classList.add("done-state");
+      } else {
+        nextBtn.textContent = data.nextLabel || "Next Step →";
+        nextBtn.classList.remove("done-state");
+      }
+    }
+
+    function fullRender(animate) {
+      rebuildDots();
+      renderStep(current, animate);
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (current > 0) renderStep(current - 1, true);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < data.steps.length - 1) {
+        renderStep(current + 1, true);
+      } else {
+        const target = (data.doneTarget || "#intake-form").trim();
+        if (target.startsWith("#")) {
+          const el = document.getElementById(target.slice(1));
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        } else if (target) {
+          window.location.href = target;
+        }
+      }
+    });
+
+    /* ================= EDITOR LOGIC ================= */
+    const gearBtn = document.getElementById("ldpQuestGear");
+    const overlay = document.getElementById("ldpQuestEdOverlay");
+    const closeBtn = document.getElementById("ldpQuestEdClose");
+
+    const edQuestBadge = document.getElementById("edQuestBadge");
+    const edQuestHeading = document.getElementById("edQuestHeading");
+    const edQuestSub = document.getElementById("edQuestSub");
+    const edQuestPrev = document.getElementById("edQuestPrev");
+    const edQuestNext = document.getElementById("edQuestNext");
+    const edQuestDoneLabel = document.getElementById("edQuestDoneLabel");
+    const edQuestTarget = document.getElementById("edQuestTarget");
+    const edStepsList = document.getElementById("edStepsList");
+    const edAddStepBtn = document.getElementById("edAddStepBtn");
+    const edCopyFwBtn = document.getElementById("edCopyFwBtn");
+    const edSaveHtmlBtn = document.getElementById("edSaveHtmlBtn");
+    const edResetBtn = document.getElementById("edResetBtn");
+    const edStatusMsg = document.getElementById("edStatusMsg");
+
+    function flash(msg) {
+      edStatusMsg.textContent = msg;
+      setTimeout(() => { edStatusMsg.textContent = "Auto-saved locally"; }, 2600);
+    }
+
+    function renderEditor() {
+      edQuestBadge.value = data.badge;
+      edQuestHeading.value = data.heading;
+      edQuestSub.value = data.sub;
+      edQuestPrev.value = data.prevLabel;
+      edQuestNext.value = data.nextLabel;
+      edQuestDoneLabel.value = data.doneLabel;
+      edQuestTarget.value = data.doneTarget;
+
+      edStepsList.innerHTML = "";
+      data.steps.forEach((step, idx) => {
+        const box = document.createElement("div");
+        box.className = "ldp-quest-ed-box";
+
+        const top = document.createElement("div");
+        top.className = "ldp-quest-ed-row";
+        top.innerHTML = `<span class="ldp-quest-ed-lbl">Step ${String(idx + 1).padStart(2, "0")}</span>`;
+
+        const controls = document.createElement("div");
+        controls.style.display = "flex";
+        controls.style.gap = "5px";
+
+        const previewBtn = document.createElement("button");
+        previewBtn.type = "button";
+        previewBtn.className = "ldp-quest-mini";
+        previewBtn.textContent = "👁 Preview";
+        previewBtn.addEventListener("click", () => {
+          renderStep(idx, false);
+          flash(`Previewing Step ${idx + 1}`);
+        });
+        controls.appendChild(previewBtn);
+
+        if (idx > 0) {
+          const up = document.createElement("button");
+          up.type = "button";
+          up.className = "ldp-quest-mini";
+          up.textContent = "↑";
+          up.addEventListener("click", () => {
+            const tmp = data.steps[idx - 1];
+            data.steps[idx - 1] = data.steps[idx];
+            data.steps[idx] = tmp;
+            current = idx - 1;
+            saveLocal();
+            renderEditor();
+            fullRender(false);
+          });
+          controls.appendChild(up);
+        }
+
+        if (idx < data.steps.length - 1) {
+          const dn = document.createElement("button");
+          dn.type = "button";
+          dn.className = "ldp-quest-mini";
+          dn.textContent = "↓";
+          dn.addEventListener("click", () => {
+            const tmp = data.steps[idx + 1];
+            data.steps[idx + 1] = data.steps[idx];
+            data.steps[idx] = tmp;
+            current = idx + 1;
+            saveLocal();
+            renderEditor();
+            fullRender(false);
+          });
+          controls.appendChild(dn);
+        }
+
+        if (data.steps.length > 1) {
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "ldp-quest-mini danger";
+          del.textContent = "✕ Delete";
+          del.addEventListener("click", () => {
+            data.steps.splice(idx, 1);
+            if (current >= data.steps.length) current = data.steps.length - 1;
+            saveLocal();
+            renderEditor();
+            fullRender(false);
+          });
+          controls.appendChild(del);
+        }
+        top.appendChild(controls);
+
+        const row1 = document.createElement("div");
+        row1.className = "ldp-quest-ed-gridStep";
+
+        const emojiInp = document.createElement("input");
+        emojiInp.type = "text";
+        emojiInp.className = "ldp-quest-ed-inp";
+        emojiInp.value = step.emoji;
+        emojiInp.placeholder = "Emoji";
+        emojiInp.addEventListener("input", () => {
+          step.emoji = emojiInp.value;
+          saveLocal();
+          renderStep(current, false);
+        });
+
+        const titleInp = document.createElement("input");
+        titleInp.type = "text";
+        titleInp.className = "ldp-quest-ed-inp";
+        titleInp.value = step.title;
+        titleInp.placeholder = "Step Heading";
+        titleInp.addEventListener("input", () => {
+          step.title = titleInp.value;
+          saveLocal();
+          renderStep(current, false);
+        });
+        row1.append(emojiInp, titleInp);
+
+        const descTxt = document.createElement("textarea");
+        descTxt.className = "ldp-quest-ed-txt";
+        descTxt.value = step.desc;
+        descTxt.placeholder = "Step Description";
+        descTxt.addEventListener("input", () => {
+          step.desc = descTxt.value;
+          saveLocal();
+          renderStep(current, false);
+        });
+
+        const perkInp = document.createElement("input");
+        perkInp.type = "text";
+        perkInp.className = "ldp-quest-ed-inp";
+        perkInp.value = step.perk;
+        perkInp.placeholder = "Highlight Perk Badge (e.g. ✨ Zero pressure...)";
+        perkInp.addEventListener("input", () => {
+          step.perk = perkInp.value;
+          saveLocal();
+          renderStep(current, false);
+        });
+
+        box.append(top, row1, descTxt, perkInp);
+        edStepsList.appendChild(box);
+      });
+    }
+
+    gearBtn.addEventListener("click", () => {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      renderEditor();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      fullRender(false);
+    });
+
+    [edQuestBadge, edQuestHeading, edQuestSub, edQuestPrev, edQuestNext, edQuestDoneLabel, edQuestTarget].forEach(el => {
+      el.addEventListener("input", () => {
+        data.badge = edQuestBadge.value;
+        data.heading = edQuestHeading.value;
+        data.sub = edQuestSub.value;
+        data.prevLabel = edQuestPrev.value;
+        data.nextLabel = edQuestNext.value;
+        data.doneLabel = edQuestDoneLabel.value;
+        data.doneTarget = edQuestTarget.value;
+        saveLocal();
+        renderStep(current, false);
+      });
+    });
+
+    edAddStepBtn.addEventListener("click", () => {
+      data.steps.push({
+        emoji: "✨",
+        title: "New Studio Step",
+        desc: "Describe what happens during this milestone of your commission process.",
+        perk: "💛 Clear communication at every stage"
+      });
+      current = data.steps.length - 1;
+      saveLocal();
+      renderEditor();
+      fullRender(false);
+      flash("New step added!");
+    });
+
+    // Export clean, gear-free Fourthwall snippet
+    edCopyFwBtn.addEventListener("click", async () => {
+      const wrapClone = wrapper.cloneNode(true);
+      wrapClone.removeAttribute("id");
+      const gearClone = wrapClone.querySelector("#ldpQuestGear");
+      if (gearClone) gearClone.remove();
+
+      // Reset clone visual state to Step 1
+      const fillClone = wrapClone.querySelector("#ldpQuestFill");
+      if (fillClone) fillClone.style.width = "0%";
+      wrapClone.querySelectorAll(".ldp-quest-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === 0);
+        d.classList.remove("completed");
+      });
+      const first = data.steps[0];
+      if (first) {
+        const em = wrapClone.querySelector("#ldpQuestEmoji");
+        const ct = wrapClone.querySelector("#ldpQuestCounter");
+        const ti = wrapClone.querySelector("#ldpQuestTitle");
+        const de = wrapClone.querySelector("#ldpQuestDesc");
+        const pe = wrapClone.querySelector("#ldpQuestPerk");
+        const pv = wrapClone.querySelector("#ldpQuestPrev");
+        const nx = wrapClone.querySelector("#ldpQuestNext");
+        if (em) em.textContent = first.emoji;
+        if (ct) ct.textContent = `Step 1 of ${data.steps.length}`;
+        if (ti) ti.textContent = first.title;
+        if (de) de.textContent = first.desc;
+        if (pe) pe.textContent = first.perk;
+        if (pv) pv.disabled = true;
+        if (nx) {
+          nx.classList.remove("done-state");
+          nx.textContent = data.steps.length === 1 ? (data.doneLabel || "✨ Jump to Form ↓") : (data.nextLabel || "Next Step →");
+        }
+      }
+
+      const baseCss = document.getElementById("ldpQuestBaseStyle").outerHTML;
+      const runtimeCfg = JSON.stringify({
+        steps: data.steps,
+        nextLabel: data.nextLabel || "Next Step →",
+        doneLabel: data.doneLabel || "✨ Jump to Form ↓",
+        doneTarget: data.doneTarget || "#intake-form"
+      }).replace(/<\//g, "<\\/");
+
+      const cleanScript = `<script>
+(function() {
+  const cfg = ${runtimeCfg};
+  const steps = cfg.steps;
+  const wrapper = document.querySelector('.ldp-quest-wrapper');
+  if (!wrapper || wrapper.dataset.init) return;
+  wrapper.dataset.init = "true";
+
+  let current = 0;
+  const dots = wrapper.querySelectorAll('.ldp-quest-dot');
+  const fill = wrapper.querySelector('#ldpQuestFill');
+  const stage = wrapper.querySelector('#ldpQuestStage');
+  const emojiEl = wrapper.querySelector('#ldpQuestEmoji');
+  const counterEl = wrapper.querySelector('#ldpQuestCounter');
+  const titleEl = wrapper.querySelector('#ldpQuestTitle');
+  const descEl = wrapper.querySelector('#ldpQuestDesc');
+  const perkEl = wrapper.querySelector('#ldpQuestPerk');
+  const prevBtn = wrapper.querySelector('#ldpQuestPrev');
+  const nextBtn = wrapper.querySelector('#ldpQuestNext');
+
+  function renderStep(idx) {
+    current = idx;
+    stage.classList.add('pop');
+    setTimeout(() => {
+      const s = steps[current];
+      emojiEl.textContent = s.emoji;
+      counterEl.textContent = 'Step ' + (current + 1) + ' of ' + steps.length;
+      titleEl.textContent = s.title;
+      descEl.textContent = s.desc;
+      perkEl.textContent = s.perk;
+      stage.classList.remove('pop');
+    }, 110);
+
+    const denom = Math.max(1, steps.length - 1);
+    fill.style.width = steps.length > 1 ? ((current / denom) * 100) + '%' : '100%';
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+      dot.classList.toggle('completed', i < current);
+    });
+
+    prevBtn.disabled = current === 0;
+
+    if (current === steps.length - 1) {
+      nextBtn.textContent = cfg.doneLabel;
+      nextBtn.classList.add('done-state');
+    } else {
+      nextBtn.textContent = cfg.nextLabel;
+      nextBtn.classList.remove('done-state');
+    }
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => renderStep(Number(dot.dataset.step)));
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (current > 0) renderStep(current - 1);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (current < steps.length - 1) {
+      renderStep(current + 1);
+    } else {
+      const target = (cfg.doneTarget || '#intake-form').trim();
+      if (target.startsWith('#')) {
+        const el = document.getElementById(target.slice(1));
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else if (target) {
+        window.location.href = target;
+      }
+    }
+  });
+})();
+<\/script>`;
+
+      const fullSnippet = `${wrapClone.outerHTML}\n\n${baseCss}\n\n${cleanScript}`;
+      try {
+        await navigator.clipboard.writeText(fullSnippet);
+        flash("✅ Clean Fourthwall HTML copied!");
+      } catch (e) {
+        prompt("Copy your clean Fourthwall Custom HTML snippet:", fullSnippet);
+      }
+    });
+
+    // Download updated editable HTML file
+    edSaveHtmlBtn.addEventListener("click", () => {
+      const out = document.createElement("div");
+      const wrapClone = wrapper.cloneNode(true);
+      const overlayClone = overlay.cloneNode(true);
+      overlayClone.classList.remove("open");
+      overlayClone.setAttribute("aria-hidden", "true");
+      const cfgClone = document.getElementById("ldpQuestDefaultConfig").cloneNode(true);
+      const safeJson = JSON.stringify(data, null, 2).replace(/<\//g, "<\\/");
+      cfgClone.textContent = "\n  " + safeJson.replace(/\n/g, "\n  ") + "\n";
+
+      out.append(
+        wrapClone,
+        document.createTextNode("\n\n"),
+        overlayClone,
+        document.createTextNode("\n\n"),
+        cfgClone,
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpQuestBaseStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpQuestEditorStyle").cloneNode(true),
+        document.createTextNode("\n\n"),
+        document.getElementById("ldpQuestMainScript").cloneNode(true)
+      );
+
+      const blob = new Blob([out.innerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "how-comms-work.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flash("✅ Saved updated how-comms-work.html!");
+    });
+
+    edResetBtn.addEventListener("click", () => {
+      data = clone(defaultData);
+      current = 0;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderEditor();
+      fullRender(false);
+      flash("↺ Reset to original base");
+    });
+
+    fullRender(false);
+  })();
+</script>
